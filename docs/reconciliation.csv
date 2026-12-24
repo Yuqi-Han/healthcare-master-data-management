@@ -1,4 +1,7 @@
 source,records,distinct_masters,linked,orphaned
-Claims,80,80,52,0
-Clinic,80,80,54,0
-Enrollment,80,80,68,0
+Claims,333,321,315,0
+Clinic,342,323,316,0
+Enrollment,337,322,313,0
+Laboratory,331,317,310,0
+Migration,328,318,313,0
+Pharmacy,329,315,309,0

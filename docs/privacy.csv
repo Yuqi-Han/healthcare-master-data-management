@@ -1,0 +1,6 @@
+mode,links,precision,recall,raw_cells
+Baseline,2554,96.476,82.133,11433
+Hide names,1087,100.0,36.233,7504
+Year only,2677,96.302,85.933,9433
+Tokens,2554,96.476,82.133,7929
+Minimal,0,,0.0,3910

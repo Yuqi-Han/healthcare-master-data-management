@@ -1,5 +1,5 @@
 import unittest
-from pipeline import study, save, sqlite3
+from pipeline import legacy_study as study, save, sqlite3
 from identity import *
 
 data = study()

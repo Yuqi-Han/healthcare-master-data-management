@@ -1,2 +1,2 @@
-test_records,identities,all_pairs,positive_pairs,candidates,retained,masters,review,review_pct,wrong_merge_pct
-240,80,28680,240,1588,232,136,337,21.222,0.0
+test_records,identities,all_pairs,positive_pairs,candidates,retained,seed,threshold,blocking_recall,review_pct,policy,review,masters,complete_pct,split_pct,wrong_merge_pct,purity,b3_precision,b3_recall,b3_f1,ari,tp,fp,recall,precision
+2000,500,1999000,3000,6910,2991,712,0.9,99.7,6.643,Conditional,459,628,79.0,20.8,0.397,99.9,99.87,90.825,95.133,0.93393,2633,5,87.767,99.81

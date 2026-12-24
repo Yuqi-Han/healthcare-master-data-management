@@ -9,7 +9,7 @@ DB = ROOT / "work" / "identity.db"
 SQL = (ROOT / "sql/reconcile.sql").read_text()
 
 
-def study():
+def legacy_study():
     raw, t = generate()
     train, test = [
         [standard(r) for r in raw if r["split"] == s] for s in ["Train", "Test"]
@@ -133,6 +133,16 @@ def study():
     )
 
 
+def study():
+    from experiment import run
+    from assurance import assemble
+    from bridge import reports
+
+    d = run(full=True)
+    seeds = [d["report"]] + [run(seed=i) for i in range(713, 717)]
+    return reports(d, assemble(d, seeds, legacy_study()["benchmark"]))
+
+
 def save(db, data):
     for table, rows in data.items():
         columns = ",".join(
@@ -149,6 +159,8 @@ def save(db, data):
         )
     db.execute("create unique index by_record on crosswalk(record)")
     db.execute("create unique index by_master on golden(mpi)")
+    if 'bi' in data:
+        assert db.execute((ROOT/'sql/bi.sql').read_text()).fetchall()==db.execute('select source,cases,breaches,closed from bi order by source').fetchall()
     cursor = db.execute(SQL)
     data["reconciliation"] = [
         dict(zip([d[0] for d in cursor.description], r)) for r in cursor
@@ -204,6 +216,9 @@ def render(data, path):
                 )
             for j, r in enumerate(rows, 3):
                 s.write_row(j, 0, list(r.values()))
+    from exchange import bundle
+
+    (path / "bundle.json").write_bytes(bundle(data).encode())
     text = (
         (ROOT / "template.html")
         .read_text(encoding="utf8")

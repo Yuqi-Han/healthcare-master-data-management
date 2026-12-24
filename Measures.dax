@@ -1,0 +1,7 @@
+Review Cases = SUM(Scorecard[cases])
+Open Cases = [Review Cases] - SUM(Scorecard[closed])
+SLA Breach Rate = DIVIDE(SUM(Scorecard[breaches]), [Review Cases])
+Closure Rate = DIVIDE(SUM(Scorecard[closed]), [Review Cases])
+Total Rows = SUM(Scorecard[records])
+Baseline Masters = DISTINCTCOUNT(Before[mpi])
+Reviewed Masters = DISTINCTCOUNT(AfterReview[mpi])

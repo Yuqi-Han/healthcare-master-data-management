@@ -1,0 +1,6 @@
+metric,mean,low,high
+precision,99.515,99.233,99.798
+recall,87.707,86.486,88.928
+complete_pct,78.12,75.994,80.246
+review_pct,6.606,6.265,6.947
+blocking_recall,99.693,99.546,99.841

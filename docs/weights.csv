@@ -1,8 +1,9 @@
 feature,coefficient
-jaro,-0.65862
-edit,3.6245
-dob,3.46506
-contact,6.07756
-area,0.51087
-initial,1.00246
-intercept,-7.44034
+jaro,10.89147
+edit,-5.44971
+dob,4.04649
+contact,1.711
+area,1.56439
+initial,3.25991
+membership,5.83903
+intercept,-13.02168

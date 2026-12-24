@@ -1,0 +1,7 @@
+source,records,before_distinct,after_distinct,cases,breaches,closed
+Enrollment,337,322,322,73,18,58
+Clinic,342,323,320,73,17,61
+Claims,333,321,321,69,16,56
+Pharmacy,329,315,314,84,21,61
+Laboratory,331,317,315,94,21,75
+Migration,328,318,316,66,22,51

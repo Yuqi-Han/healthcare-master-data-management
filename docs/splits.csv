@@ -1,0 +1,4 @@
+split,records,households,shared_phone_pct,pairs,blocking_recall
+Train,14000,1750,44.057,79218,99.648
+Validation,4000,500,38.4,15711,99.55
+Test,2000,250,36.8,6910,99.7

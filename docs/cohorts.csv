@@ -1,0 +1,9 @@
+grouping,cohort,records,misses,false_links
+source,Claims,333,109,0
+source,Clinic,342,137,1
+source,Enrollment,337,136,2
+source,Laboratory,331,124,4
+source,Migration,328,97,1
+source,Pharmacy,329,121,2
+day,Earlier,964,254,5
+day,Recent,1036,280,2

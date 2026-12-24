@@ -1,0 +1,14 @@
+Connect to bi.csv. Use one calculated field per expression below.
+
+Open Cases
+SUM([cases]) - SUM([closed])
+
+SLA Breach Rate
+IF SUM([cases]) > 0 THEN SUM([breaches]) / SUM([cases]) END
+
+Closure Rate
+IF SUM([cases]) > 0 THEN SUM([closed]) / SUM([cases]) END
+
+Use independent worksheets for crosswalk.csv and after_crosswalk.csv.
+Master Count
+COUNTD([mpi])

@@ -16,7 +16,7 @@ if __name__ == "__main__":
     assert client.post("/records/R1000").status_code == 405
     assert client.get("/masters/missing").status_code == 404
     frame = pd.DataFrame(query("select * from normalized"))
-    rule = "(l.phone=r.phone and l.phone<>'') or l.birth=r.birth or substr(l.family,1,5)=substr(r.family,1,5)"
+    rule = "(l.phone=r.phone and l.phone<>'') or l.birth=r.birth or l.family=r.family or (l.member=r.member and l.member<>'')"
     counts = count_comparisons_from_blocking_rule(
         table_or_tables=[frame],
         blocking_rule=rule,

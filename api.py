@@ -38,7 +38,7 @@ def record(record: str):
 def report(topic: str):
     if (
         topic
-        not in "summary benchmark thresholds errors queue audit replay quality".split()
+        not in "summary operations progress policies controls privacy seeds bi exchange benchmark thresholds errors queue audit replay quality".split()
     ):
         raise HTTPException(404, "Unknown report")
     return query('select * from "' + topic + '"')

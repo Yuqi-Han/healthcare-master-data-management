@@ -1,0 +1,237 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "1d9d1d77-a788-510f-bc6b-a4d6b36a9862",
+        "name": "Synthetic exchange"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "e84a2bd5-17ec-5c56-9d1b-b19958034537",
+        "identifier": [
+          {
+            "system": "https://example.org/Enrollment",
+            "value": "R100021"
+          }
+        ],
+        "name": [
+          {
+            "family": "VALE757",
+            "given": [
+              "ZOE"
+            ]
+          }
+        ],
+        "birthDate": "1953-03-29",
+        "managingOrganization": {
+          "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5a16aa30-4e07-57ec-bf9b-a6a32df84f35",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "5a16aa30-4e07-57ec-bf9b-a6a32df84f35",
+        "identifier": [
+          {
+            "system": "https://example.org/Migration",
+            "value": "R102209"
+          }
+        ],
+        "name": [
+          {
+            "family": "VALE757",
+            "given": [
+              "ZOE"
+            ]
+          }
+        ],
+        "birthDate": "1953-03-29",
+        "managingOrganization": {
+          "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:391ccec8-47d0-5413-8757-31dccffc3974",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "391ccec8-47d0-5413-8757-31dccffc3974",
+        "identifier": [
+          {
+            "system": "https://example.org/Claims",
+            "value": "R112163"
+          }
+        ],
+        "name": [
+          {
+            "family": "VALE757",
+            "given": [
+              "ZOE"
+            ]
+          }
+        ],
+        "birthDate": "1953-03-29",
+        "managingOrganization": {
+          "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4b204ebc-00df-50ba-93c5-63da4a1ea014",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "4b204ebc-00df-50ba-93c5-63da4a1ea014",
+        "identifier": [
+          {
+            "system": "https://example.org/Clinic",
+            "value": "R117524"
+          }
+        ],
+        "name": [
+          {
+            "family": "ZOE",
+            "given": [
+              "VALE757"
+            ]
+          }
+        ],
+        "birthDate": "1953-03-29",
+        "managingOrganization": {
+          "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bdade48e-070f-524d-ab40-3446aa7622cc",
+      "resource": {
+        "resourceType": "Person",
+        "id": "bdade48e-070f-524d-ab40-3446aa7622cc",
+        "identifier": [
+          {
+            "system": "https://example.org/mpi",
+            "value": "MPI-00002"
+          }
+        ],
+        "link": [
+          {
+            "target": {
+              "reference": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537"
+            }
+          },
+          {
+            "target": {
+              "reference": "urn:uuid:5a16aa30-4e07-57ec-bf9b-a6a32df84f35"
+            }
+          },
+          {
+            "target": {
+              "reference": "urn:uuid:391ccec8-47d0-5413-8757-31dccffc3974"
+            }
+          },
+          {
+            "target": {
+              "reference": "urn:uuid:4b204ebc-00df-50ba-93c5-63da4a1ea014"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:369107a3-ea6c-5438-957e-1456decd47bc",
+      "resource": {
+        "resourceType": "RelatedPerson",
+        "id": "369107a3-ea6c-5438-957e-1456decd47bc",
+        "active": true,
+        "patient": {
+          "reference": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5c62f4f1-0275-5fd4-8253-3806513c3f7b",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "5c62f4f1-0275-5fd4-8253-3806513c3f7b",
+        "status": "active",
+        "beneficiary": {
+          "reference": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537"
+        },
+        "payor": [
+          {
+            "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:56f06ad6-ef7f-54e7-8e22-f6e49110e4c4",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "56f06ad6-ef7f-54e7-8e22-f6e49110e4c4",
+        "target": [
+          {
+            "reference": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537"
+          },
+          {
+            "reference": "urn:uuid:5a16aa30-4e07-57ec-bf9b-a6a32df84f35"
+          },
+          {
+            "reference": "urn:uuid:391ccec8-47d0-5413-8757-31dccffc3974"
+          },
+          {
+            "reference": "urn:uuid:4b204ebc-00df-50ba-93c5-63da4a1ea014"
+          }
+        ],
+        "recorded": "2026-12-24T12:00:00Z",
+        "agent": [
+          {
+            "who": {
+              "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:841930d1-34a6-5b80-b27f-069e1c06a144",
+      "resource": {
+        "resourceType": "AuditEvent",
+        "id": "841930d1-34a6-5b80-b27f-069e1c06a144",
+        "type": {
+          "system": "https://example.org/action",
+          "code": "review"
+        },
+        "recorded": "2026-12-24T12:00:00Z",
+        "agent": [
+          {
+            "who": {
+              "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+            },
+            "requestor": true
+          }
+        ],
+        "source": {
+          "observer": {
+            "reference": "urn:uuid:1d9d1d77-a788-510f-bc6b-a4d6b36a9862"
+          }
+        },
+        "entity": [
+          {
+            "what": {
+              "reference": "urn:uuid:e84a2bd5-17ec-5c56-9d1b-b19958034537"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+policy,review,masters,complete_pct,split_pct,wrong_merge_pct,purity,b3_precision,b3_recall,b3_f1,ari,tp,fp,recall,precision
+Strict,676,699,63.8,36.0,0.39,99.9,99.87,85.15,91.924,0.88915,2406,5,80.2,99.793
+Permissive,425,610,79.6,20.0,0.599,99.85,99.765,91.825,95.63,0.94045,2673,11,89.1,99.59
+Conditional,459,628,79.0,20.8,0.397,99.9,99.87,90.825,95.133,0.93393,2633,5,87.767,99.81

@@ -1,30 +1,34 @@
 # Healthcare Master Data Management & Patient Identity Resolution
 
-[**Explore Identity Lab**](https://yuqi-han.github.io/healthcare-master-data-management/) · [Excel workbook](docs/identity.xlsx) · [Methods and runbook](RUNBOOK.md) · [Build status](https://github.com/Yuqi-Han/healthcare-master-data-management/actions/workflows/checks.yml)
+[**Open Identity Lab V2**](https://yuqi-han.github.io/healthcare-master-data-management/) · [Excel evidence](docs/identity.xlsx) · [Methods](RUNBOOK.md) · [BI setup](BI.md) · [Release checks](https://github.com/Yuqi-Han/healthcare-master-data-management/actions/workflows/checks.yml)
 
-**Would you merge two records if they shared a phone number and a birth date?** Synthetic households in this study include siblings with similar names and shared contact details. A single mistaken edge can join five records. The dashboard lets a reviewer compare the evidence, replay a mistaken decision and check the rollback.
+**When should two records become one?** This study follows a candidate from initial scoring through steward review, master reassignment and rollback. It also tests whether an identifier left in a simulated non-production extract stops release.
 
-![Held-out patient identity scorecard and false merge case](overview.png)
+![Review impact, release decision and three source policies](overview.png)
 
-## Results on a fixed synthetic test set
+## What changed after review?
 
-Three simulated feeds contribute 720 records for 240 people. Training and test households are disjoint. The 240 test records represent 80 people and 28,680 possible pairs, including 240 true links. Blocking retained 232 true pairs among 1,588 candidates.
+The generator creates 20,000 records from six feeds for 5,000 synthetic identities. The primary test split contains 2,000 rows for 500 people. Each household stays in a single partition. An independent split permutation removes the V1 coupling between shared phones and test assignment.
 
-| Rule | True links | False links | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|---:|
-| Exact name and birth date | 114 | 0 | 100% | 47.5% | 64.4% |
-| Jaro-Winkler at 0.95 | 216 | 102 | 67.9% | 90.0% | 77.4% |
-| Guarded graph | 138 | 0 | 100% | 57.5% | 73.0% |
+| Primary test set | Before | After simulated follow-up |
+|---|---:|---:|
+| Provisional master IDs | 628 | 540 |
+| People correctly unified with no outsiders | 79.0% | 91.6% |
+| Pair recall | 87.767% | 95.833% |
+| Pair precision | 99.810% | 99.826% |
+| Incorrect pairs | 5 | 5 |
 
-The guarded graph recovered 24 more true pairs than the exact rule. It left 136 provisional master IDs for 80 people and routed 337 candidate pairs to review. The one-record-per-source constraint fits this generator unusually well. Zero observed false merges in this sample provides no guarantee for other data. [All seven comparisons](docs/benchmark.csv) · [Missed links](docs/errors.csv)
+The rule-based follow-up simulation closed 362 of 459 cases. Another 78 need escalation and 19 reopened. Five incorrect pairs remain in two mixed clusters. A privacy check on a separate masked fixture cannot clear those identity errors. [Review results](docs/progress.csv) · [False links and misses](docs/errors.csv) · [Release evidence](docs/controls.csv)
 
-## Three investigations
+## Try three decisions
 
-1. **Review desk** — Compare Q0001 without seeing the reference answer. Decide whether to link the pair. Then use **Merge replay** to inspect the consequences of overriding the source constraint and reversing the decision.
-2. **Identity graph** — Open a master, trace each selected value to the contributing source and inspect field conflicts. Use **Crosswalk** to reconcile all three feeds.
-3. **Thresholds** — Move the cutoff from 0.90 to 0.50. Compare false links with the number of cases awaiting review. These estimates precede the graph constraint.
+1. In **Review desk**, compare the two records, inspect the logistic evidence and preview a judgment. In **Merge replay**, undo a deliberately incorrect override. The baseline stays intact.
+2. In **Validation**, compare a contaminated synthetic extract with the corrected version. In **Privacy**, examine the effect of field suppression on a fixed agreement rule.
+3. In **Robustness**, inspect five seeds and the frozen V1 study. In **Benchmarks**, compare Splink, logistic regression, fuzzy matching, tree models and the constrained graph. V1 and V2 use different cohorts. Their raw scores are not a controlled comparison.
 
-## Reproduce with Python 3.12
+## Reproduce
+
+Use Python 3.12. The generated dashboard opens offline from docs/index.html.
 
 ~~~bash
 python -m pip install -r requirements.txt
@@ -33,8 +37,6 @@ python pipeline.py
 python verify.py
 ~~~
 
-Open docs/index.html locally. The build writes a SQLite database under work/ and a static dashboard, workbook and 17 CSV reports under docs/. The optional container checks the read-only API, Splink candidate count, DuckDB Parquet round trip and PostgreSQL source reconciliation.
+[Local review and API](RUNBOOK.md) · [FHIR R4B sample](docs/bundle.json) · [Cohort checks](docs/cohorts.csv) · [Benchmark measurements](performance.csv) · [V1 release](https://github.com/Yuqi-Han/healthcare-master-data-management/tree/935113519ee9ca09d69b2fdb78373df088fd9067)
 
-## Portfolio context
-
-This independent project by Yuqi Han complements [delivery quality](https://github.com/Yuqi-Han/healthcare-data-quality-framework), [AI privacy review](https://github.com/Yuqi-Han/ai-privacy-governance-monitoring), [claims analytics](https://github.com/Yuqi-Han/healthcare-claims-analytics), [prior authorization](https://github.com/Yuqi-Han/fhir-prior-authorization), [healthcare ETL](https://github.com/Yuqi-Han/healthcare-data-engineering-etl-pipeline) and [data governance](https://github.com/Yuqi-Han/healthcare-data-governance-catalog). No patient data, employer systems or live integrations are involved. For education only.
+Independent portfolio study by Yuqi Han. Generated fixtures only. No real patients, client systems, clinical decisions or production approvals.

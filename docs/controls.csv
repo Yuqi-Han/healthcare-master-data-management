@@ -1,0 +1,21 @@
+stage,control,findings,status
+Incident,Residual raw cells,1,Fail
+Incident,Source reconciliation,0,Pass
+Incident,Crosswalk duplicates,0,Pass
+Incident,Orphan masters,0,Pass
+Incident,Incomplete identifiers,0,Pass
+Incident,Invalid dates,0,Pass
+Incident,Mixed synthetic identities,2,Warning
+Incident,Old contacts,160,Warning
+Incident,External signoff,,Not evaluated
+Incident,Synthetic extract,,HOLD
+Remediated,Residual raw cells,0,Pass
+Remediated,Source reconciliation,0,Pass
+Remediated,Crosswalk duplicates,0,Pass
+Remediated,Orphan masters,0,Pass
+Remediated,Incomplete identifiers,0,Pass
+Remediated,Invalid dates,0,Pass
+Remediated,Mixed synthetic identities,2,Warning
+Remediated,Old contacts,160,Warning
+Remediated,External signoff,,Not evaluated
+Remediated,Synthetic extract,,RELEASED

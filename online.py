@@ -12,7 +12,7 @@ def check(path):
     for retry in range(6):
         try:
             with urlopen(
-                BASE + path.name + "?release=" + os.getenv("GITHUB_SHA", "mpi7"),
+                BASE + path.name + "?release=" + os.getenv("GITHUB_SHA", "mpiV2"),
                 timeout=25,
             ) as r:
                 if r.read() != path.read_bytes():

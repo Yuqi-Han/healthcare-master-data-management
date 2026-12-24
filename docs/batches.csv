@@ -1,0 +1,6 @@
+batch,records,check_name
+Initial,2000,Reconcile
+Late,1,Ignore stale event
+Invalid,2,Roll back batch
+Update,50,Advance watermark
+Retry,0,No changes
