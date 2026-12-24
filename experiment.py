@@ -1,6 +1,7 @@
 """Household-disjoint evaluation. Only test reports are published."""
 
 import random, unicodedata, math, statistics
+from decimal import Decimal, ROUND_HALF_DOWN
 from collections import Counter, defaultdict
 from itertools import combinations
 from datetime import date, timedelta
@@ -182,7 +183,7 @@ def compare(records, t):
                     zip(FEATURES, features(a, b) + [same(a["member"], b["member"])])
                 ),
                 exact=int(all(same(a[f], b[f]) for f in FIELDS[:3])),
-                actual=int(t[x] == t[y])
+                actual=int(t[x] == t[y]),
             )
         )
     return result
@@ -199,7 +200,11 @@ def fit_all(train, val, test, full):
         X(train), [r["actual"] for r in train]
     )
     for p, s in zip(both, model.predict_proba(X(both))[:, 1]):
-        p["logistic"] = round(float(s), 5)
+        # BLAS kernels can straddle a decimal midpoint by ~1e-11.
+        # Stabilize at nine places and resolve all exact ties toward zero.
+        p["logistic"] = float(
+            Decimal(f"{s:.9f}").quantize(Decimal("0.00001"), rounding=ROUND_HALF_DOWN)
+        )
     weights = [
         dict(feature=k, coefficient=round(float(v), 5))
         for k, v in zip(
@@ -410,7 +415,7 @@ def run(seed=712, n=5000, full=False):
             dict(
                 policy=policy,
                 review=sum(p["decision"] == "Review" for p in test),
-                **graph_stats(g, labels)
+                **graph_stats(g, labels),
             )
         )
     report = dict(
@@ -418,7 +423,7 @@ def run(seed=712, n=5000, full=False):
         threshold=cut,
         blocking_recall=splits[-1]["blocking_recall"],
         review_pct=rate(policies[-1]["review"], len(test)),
-        **policies[-1]
+        **policies[-1],
     )
     if not full:
         return report
