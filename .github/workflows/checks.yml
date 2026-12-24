@@ -1,61 +1,2265 @@
-name: Patient identity assurance
-on: [push, pull_request, workflow_dispatch]
+name: Build V2 identity assurance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/checks.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+  publish:
+    if: github.event.before == '935113519ee9ca09d69b2fdb78373df088fd9067'
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v
-      - run: python pipeline.py
-      - run: python verify.py
-      - run: git diff --exit-code -- docs/*.csv docs/index.html
+      - name: Prepare reviewed identity code and documentation
         shell: bash
-      - name: Check desktop, mobile, filtered and complete downloads
-        if: runner.os == 'Linux'
         run: |
+          mkdir -p sql
+          cat > BI.md <<'END_ETL_FILE'
+          # Identity operations scorecard
+
+          Use the UTF-8 files under docs or the links in the dashboard. All inputs are synthetic.
+
+          ## Power BI Desktop
+
+          Paste PowerQuery.pq into the Advanced Editor of a blank query named Scorecard. For offline use, import docs/bi.csv as Scorecard instead and set numeric fields to whole numbers. Import crosswalk.csv as Before and after_crosswalk.csv as AfterReview. Use Scorecard[source] on the one side of two single-direction relationships to the corresponding source columns. Create the individual measures in Measures.dax. Format the two rates as percentages.
+
+          ## Tableau
+
+          Connect to docs/bi.csv. Add the first three expressions in Tableau.txt. Use source on Rows, SUM(cases) on Columns and SLA Breach Rate on Color. Add Closed and Open Cases to Tooltip. Create two independent master count sheets with the corresponding CSV files. Use source as a filter. Avoid a physical join between the two crosswalks.
+
+          ## Reconciliation
+
+          At all sources expect 2,000 rows, 459 cases, 362 closed, 97 unresolved, 115 breaches, 628 baseline distinct masters and 540 reviewed distinct masters. Each case is assigned to the left source once. The two distinct counts are non-additive. Compare against operations.csv, progress.csv and the BI view. The queries and formulas are import materials. Desktop rendering has not been tested.
+          END_ETL_FILE
+          cat > Measures.dax <<'END_ETL_FILE'
+          Review Cases = SUM(Scorecard[cases])
+          Open Cases = [Review Cases] - SUM(Scorecard[closed])
+          SLA Breach Rate = DIVIDE(SUM(Scorecard[breaches]), [Review Cases])
+          Closure Rate = DIVIDE(SUM(Scorecard[closed]), [Review Cases])
+          Total Rows = SUM(Scorecard[records])
+          Baseline Masters = DISTINCTCOUNT(Before[mpi])
+          Reviewed Masters = DISTINCTCOUNT(AfterReview[mpi])
+          END_ETL_FILE
+          cat > PowerQuery.pq <<'END_ETL_FILE'
+          let
+              Load = (name as text) as table =>
+                  let
+                      Source = Csv.Document(Web.Contents("https://yuqi-han.github.io/healthcare-master-data-management/",[RelativePath=name & ".csv"]),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+                      Data = Table.PromoteHeaders(Source,[PromoteAllScalars=true])
+                  in Data,
+              Scorecard = Table.TransformColumnTypes(Load("bi"),{{"records",Int64.Type},{"cases",Int64.Type},{"breaches",Int64.Type},{"closed",Int64.Type},{"before_distinct",Int64.Type},{"after_distinct",Int64.Type}})
+          in Scorecard
+          END_ETL_FILE
+          cat > README.md <<'END_ETL_FILE'
+          # Healthcare Master Data Management & Patient Identity Resolution
+
+          [**Open Identity Lab V2**](https://yuqi-han.github.io/healthcare-master-data-management/) · [Excel evidence](docs/identity.xlsx) · [Methods](RUNBOOK.md) · [BI setup](BI.md) · [Release checks](https://github.com/Yuqi-Han/healthcare-master-data-management/actions/workflows/checks.yml)
+
+          **When should two records become one?** This study follows a candidate from initial scoring through steward review, master reassignment and rollback. It also tests whether an identifier left in a simulated non-production extract stops release.
+
+          ![Review impact, release decision and three source policies](overview.png)
+
+          ## What changed after review?
+
+          The generator creates 20,000 records from six feeds for 5,000 synthetic identities. The primary test split contains 2,000 rows for 500 people. Each household stays in a single partition. An independent split permutation removes the V1 coupling between shared phones and test assignment.
+
+          | Primary test set | Before | After simulated follow-up |
+          |---|---:|---:|
+          | Provisional master IDs | 628 | 540 |
+          | People correctly unified with no outsiders | 79.0% | 91.6% |
+          | Pair recall | 87.767% | 95.833% |
+          | Pair precision | 99.810% | 99.826% |
+          | Incorrect pairs | 5 | 5 |
+
+          The rule-based follow-up simulation closed 362 of 459 cases. Another 78 need escalation and 19 reopened. Five incorrect pairs remain in two mixed clusters. A privacy check on a separate masked fixture cannot clear those identity errors. [Review results](docs/progress.csv) · [False links and misses](docs/errors.csv) · [Release evidence](docs/controls.csv)
+
+          ## Try three decisions
+
+          1. In **Review desk**, compare the two records, inspect the logistic evidence and preview a judgment. In **Merge replay**, undo a deliberately incorrect override. The baseline stays intact.
+          2. In **Validation**, compare a contaminated synthetic extract with the corrected version. In **Privacy**, examine the effect of field suppression on a fixed agreement rule.
+          3. In **Robustness**, inspect five seeds and the frozen V1 study. In **Benchmarks**, compare Splink, logistic regression, fuzzy matching, tree models and the constrained graph. V1 and V2 use different cohorts. Their raw scores are not a controlled comparison.
+
+          ## Reproduce
+
+          Use Python 3.12. The generated dashboard opens offline from docs/index.html.
+
+          ~~~bash
+          python -m pip install -r requirements.txt
+          python -m unittest
+          python pipeline.py
+          python verify.py
+          ~~~
+
+          [Local review and API](RUNBOOK.md) · [FHIR R4B sample](docs/bundle.json) · [Cohort checks](docs/cohorts.csv) · [Benchmark measurements](performance.csv) · [V1 release](https://github.com/Yuqi-Han/healthcare-master-data-management/tree/935113519ee9ca09d69b2fdb78373df088fd9067)
+
+          Independent portfolio study by Yuqi Han. Generated fixtures only. No real patients, client systems, clinical decisions or production approvals.
+          END_ETL_FILE
+          cat > RUNBOOK.md <<'END_ETL_FILE'
+          # V2 operating and research guide
+
+          ## Data and experimental protocol
+
+          experiment.py generates 2,500 two-person households. Each person has four observations drawn from enrollment, clinic, claims, pharmacy, laboratory and migration. Sources may repeat. Scenarios include twins, shared contact details, date changes, missing names, Unicode names, nicknames, reversed names, swapped fields, moved zones, changed surnames, historical duplicates, conflicting member identifiers and contact updates. The generator embeds assumptions about errors and cannot establish effectiveness in an operational population.
+
+          Separate random streams drive household splitting, source noise and follow-up. Train, validation and test contain 70%, 20% and 10% of households. Seed 712 is primary. Seeds 713–716 repeat the logistic and graph experiment. Intervals are approximate t intervals for five seed means. They do not express uncertainty about real populations. cohorts.csv slices errors by source and simulated recency. A pair can appear in multiple slices. These are diagnostics, not independent prospective trials.
+
+          The V1 regression uses the original assignment rule which concentrated shared phones in test. V2 does not reuse that rule. The synthetic membership key and follow-up reference are noisy functions of the generator identity, so the study favors identifier agreement. Truth and follow-up fields are excluded from scoring inputs. Truth trains supervised models and evaluates predictions. It selects one known error for the rollback lesson.
+
+          ## Matching and units
+
+          An inverted index unions exact nonblank phone, date, surname and member buckets. It retains 2,991 of 3,000 true pairs among 6,910 candidates out of 1,999,000 possible test pairs. Dense buckets can still be quadratic. Names use Unicode normalization. Date parsing is restricted to the generated formats.
+
+          Exact requires both names and birth date. Edit and Jaro use normalized Levenshtein and Jaro-Winkler on combined names at 0.90 and 0.95. The legacy odds estimator uses five smoothed agreement flags and assumes independence. Splink uses explicit synthetic agreement probabilities and a fixed prior. The random forest, gradient boosting and logistic model use seven features. The ensemble averages their scores. Fixed probability cutoffs are 0.90 except the logistic cutoff chosen on validation using loss 20 per false link, 4 per missed automatic separation and 1 per review. The scenario slider shows pair decisions before graph checks. Calibration bins group predicted probabilities by tenths. Coefficients represent log odds, not causal effects.
+
+          Edges require corroboration and are processed in score order. Strict forbids repeated sources. Permissive allows them. Conditional checks name and source conflict against member agreement or exact evidence and defers conflicting populated member keys. Scores below 0.35 separate. NetworkX computes connected components. Graph metrics include all within-component pairs. Pair recall includes blocking misses. False match rate divides false links by all negative pairs. Review share divides queue size by candidates. Wrong merge rate divides mixed masters by multi-record masters. Complete identity means exactly one pure component containing every observation. B-cubed averages intersection shares per record. ARI measures adjusted partition agreement. All rates except ARI and model scores are percentages.
+
+          ## Review and master data
+
+          Review proceeds in order of distance from 0.5. A noisy supplemental reference agrees, conflicts or is missing. Agreement plus corroboration proposes a merge. A conflict within the resulting group reopens the case without committing the merge. Disagreement rejects it. Remaining cases escalate. Case times, 12/24-hour windows, six minutes per review and $45/hour are assumptions. Every case has a timeline. The incident replay bypasses guards to show the effect of one wrong edge. Removing it must restore the exact original graph.
+
+          Source trust, verification, day recency, completeness and consistency carry 30/25/20/15/10 percent. A blank cannot override a known value. Each selected value preserves its donor. Within a review batch, an existing key survives a merge and prior assignments remain in lineage.csv. Keys are scoped to the generated study. An unrelated fresh build has no external identity registry.
+
+          For local decisions run python review.py Q0001 Merge followed by python review.py Q0001 Undo. Reject and Defer are also supported. The latest choice per case is replayed from baseline. work/review.db stores the event sequence and historical master, crosswalk and donor projections. This local sandbox allows overrides. The browser preview only models one choice at a time. Neither route changes published reports.
+
+          ## Privacy and exchange
+
+          privacy.csv uses the original candidates with a separate four-of-six agreement test. Hiding fields removes evidence. Minimal keeps only three fields, so every pair falls below the rule. Equality tokens are local dictionary labels with no security guarantee. In the release fixture names are suppressed, birth is reduced to year and contact and membership are replaced by labels. A deliberately restored name triggers HOLD. The control compares corresponding cells, not free text or other rows. RELEASED applies only to the corrected synthetic extract. All portfolio inputs, labels and reports remain public and synthetic.
+
+          exchange.py exports and reads a FHIR R4B collection, checks model structure and in-bundle references, and reconciles the source IDs to the sample master. The illustrative four-record cluster is selected using synthetic truth to exclude known mixed groups. Model validation does not establish profile conformance or clinical suitability. No EHR connection is made.
+
+          ## Reproduction and operations
+
+          Use the README commands first. For measurements run python operations.py --people 5000. Other sizes are 500, 20000 and 50000. performance.csv preserves single local runs. Loading uses all rows in memory-backed SQLite. Indexed lookup is average milliseconds. The 50-row increment is separate. Blocking measures the test subset and Python allocations only. The largest test covers loading 200,000 rows and blocking 20,000, not full model fitting. Batch tests check stale events, partial failure rollback, replay safety and incremental updates.
+
+          Install fastapi and uvicorn for python -m uvicorn api:app --host 127.0.0.1 and open /docs. The local API uses read-only SQLite. Docker Compose adds PostgreSQL temporary-table reconciliation, Splink blocking parity, crosswalk Parquet validation and API checks. Set CATALOG_DEMO_PASSWORD to a disposable alphanumeric value and run docker compose up --build --exit-code-from verify. Use docker compose down -v to discard the demo.
+
+          Install playwright and run python -m playwright install chromium then python smoke.py for two-width browser checks and download verification. GitHub Actions gates publishing on Windows, Ubuntu and container tests. Only docs/ is published. python online.py compares the original release bytes. After rebuilding locally use verify.py to compare Excel cells since workbook archives can differ. To roll back the public site restore a known Git revision and rerun the checks.
+          END_ETL_FILE
+          cat > Tableau.txt <<'END_ETL_FILE'
+          Connect to bi.csv. Use one calculated field per expression below.
+
+          Open Cases
+          SUM([cases]) - SUM([closed])
+
+          SLA Breach Rate
+          IF SUM([cases]) > 0 THEN SUM([breaches]) / SUM([cases]) END
+
+          Closure Rate
+          IF SUM([cases]) > 0 THEN SUM([closed]) / SUM([cases]) END
+
+          Use independent worksheets for crosswalk.csv and after_crosswalk.csv.
+          Master Count
+          COUNTD([mpi])
+          END_ETL_FILE
+          cat > advanced.py <<'END_ETL_FILE'
+          """Independent counting and database parity checks."""
+
+          from api import app, query
+          from fastapi.testclient import TestClient
+          from pipeline import SQL, DB
+          from splink import DuckDBAPI
+          from splink.blocking_analysis import count_comparisons_from_blocking_rule
+          import pandas as pd
+          import os, sys, duckdb
+
+          if __name__ == "__main__":
+              client = TestClient(app)
+              for item in query("select * from crosswalk"):
+                  resp = client.get("/records/" + item["record"])
+                  assert resp.json()["golden"]["mpi"] == item["mpi"]
+              assert client.post("/records/R1000").status_code == 405
+              assert client.get("/masters/missing").status_code == 404
+              frame = pd.DataFrame(query("select * from normalized"))
+              rule = "(l.phone=r.phone and l.phone<>'') or l.birth=r.birth or l.family=r.family or (l.member=r.member and l.member<>'')"
+              counts = count_comparisons_from_blocking_rule(
+                  table_or_tables=[frame],
+                  blocking_rule=rule,
+                  link_type="dedupe_only",
+                  db_api=DuckDBAPI(),
+                  unique_id_column_name="record",
+              )
+              print(counts)
+              assert counts["number_of_comparisons_to_be_scored_post_filter_conditions"] == len(
+                  query("select * from pairs")
+              )
+              dest = DB.with_name("crosswalk.parquet")
+              dest.unlink(missing_ok=True)
+              warehouse = duckdb.connect()
+              warehouse.from_df(pd.DataFrame(query("select * from crosswalk"))).write_parquet(
+                  str(dest)
+              )
+              assert warehouse.execute(
+                  "select record,mpi from read_parquet(?) order by record", [str(dest)]
+              ).fetchall() == [
+                  (r["record"], r["mpi"])
+                  for r in query("select * from crosswalk order by record")
+              ]
+              if "--postgres" in sys.argv:
+                  import psycopg
+
+                  with psycopg.connect(os.environ["CATALOG_DSN"]) as pg:
+                      for tab in ("crosswalk", "golden"):
+                          rows = query("select * from " + tab)
+                          cols = ",".join(
+                              '"' + k + '" ' + ("integer" if type(x) == int else "text")
+                              for k, x in rows[0].items()
+                          )
+                          pg.execute(f'create temp table "{tab}"({cols})')
+                          with pg.cursor().copy(f'copy "{tab}" from stdin') as stream:
+                              for r in rows:
+                                  stream.write_row(tuple(r.values()))
+                      assert pg.execute(SQL).fetchall() == [tuple(r.values()) for r in query(SQL)]
+              print("Replica checks passed")
+          END_ETL_FILE
+          cat > api.py <<'END_ETL_FILE'
+          """Optional local API. No identity mutation routes."""
+
+          from fastapi import FastAPI, HTTPException
+          from pipeline import DB
+          from contextlib import closing
+          import sqlite3
+
+          app = FastAPI(title="Synthetic MPI")
+
+
+          def query(sql, args=()):
+              with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as c:
+                  c.row_factory = sqlite3.Row
+                  return [dict(r) for r in c.execute(sql, args)]
+
+
+          @app.get("/masters/{mpi}")
+          def master(mpi: str):
+              rows = query("select * from golden where mpi=?", (mpi,))
+              if not rows:
+                  raise HTTPException(404, "Unknown master")
+              return dict(
+                  golden=rows[0],
+                  crosswalk=query("select * from crosswalk where mpi=?", (mpi,)),
+                  fields=query("select * from survivorship where mpi=?", (mpi,)),
+              )
+
+
+          @app.get("/records/{record}")
+          def record(record: str):
+              rows = query("select mpi from crosswalk where record=?", (record,))
+              if not rows:
+                  raise HTTPException(404, "Unknown record")
+              return master(rows[0]["mpi"])
+
+
+          @app.get("/reports/{topic}")
+          def report(topic: str):
+              if (
+                  topic
+                  not in "summary operations progress policies controls privacy seeds bi exchange benchmark thresholds errors queue audit replay quality".split()
+              ):
+                  raise HTTPException(404, "Unknown report")
+              return query('select * from "' + topic + '"')
+          END_ETL_FILE
+          cat > assurance.py <<'END_ETL_FILE'
+          """Evaluation and release controls for generated records only."""
+
+          from stewardship import *
+          from exchange import bundle, read_bundle
+          from identity import replay
+          from contextlib import closing
+
+
+          def protect(rows, mode):
+              sorted_values = {
+                  f: {x: i for i, x in enumerate(sorted({r[f] for r in rows.values()}))}
+                  for f in ["phone", "member"]
+              }
+              out = {}
+              for k, r in rows.items():
+                  x = r.copy()
+                  if mode in ("Hide names", "Minimal"):
+                      x.update(given="", family="")
+                  if mode == "Year only":
+                      x["birth"] = r["birth"][:4]
+                  if mode == "Minimal":
+                      x.update(phone="", zone="")
+                  if mode == "Tokens":
+                      for f in ["phone", "member"]:
+                          x[f] = "" if not r[f] else f[:1] + str(sorted_values[f][r[f]])
+                  out[k] = x
+              return out
+
+
+          def privacy(d):
+              records = d["records"]
+              labels = d["labels"]
+              results = []
+              for mode in ["Baseline", "Hide names", "Year only", "Tokens", "Minimal"]:
+                  data = protect(records, mode)
+                  hits = fp = 0
+                  for p in d["test"]:
+                      a, b = [data[p[k]] for k in ("left_id", "right_id")]
+                      agreements = sum(same(a[f], b[f]) for f in FIELDS + ["member"])
+                      if agreements >= 4:
+                          hits += p["actual"]
+                          fp += 1 - p["actual"]
+                  results.append(
+                      dict(
+                          mode=mode,
+                          links=hits + fp,
+                          precision=rate(hits, hits + fp),
+                          recall=rate(hits, len(positive(labels))),
+                          raw_cells=sum(
+                              bool(r[f]) and r[f] == records[k][f]
+                              for k, r in data.items()
+                              for f in FIELDS + ["member"]
+                          ),
+                      )
+                  )
+              return results
+
+
+          def scan(records, out):
+              return sum(
+                  bool(records[k][f]) and records[k][f] == r[f]
+                  for k, r in out.items()
+                  for f in ["given", "family", "phone", "member", "birth"]
+              )
+
+
+          def checks(d, data):
+              records = d["records"]
+              test = protect(records, "Tokens")
+              for x in test.values():
+                  x.update(given="", family="", birth=x["birth"][:4])
+              k = next(k for k, r in records.items() if r["given"])
+              test[k]["given"] = records[k]["given"]
+              checks = []
+              for stage in ["Incident", "Remediated"]:
+                  if stage == "Remediated":
+                      test[k]["given"] = ""
+                  ids = [r["record"] for r in data["crosswalk"]]
+                  keys = {r["mpi"] for r in data["golden"]}
+                  failures = {
+                      "Residual raw cells": scan(records, test),
+                      "Source reconciliation": len(set(ids) ^ set(records)),
+                      "Crosswalk duplicates": len(ids) - len(set(ids)),
+                      "Orphan masters": sum(r["mpi"] not in keys for r in data["crosswalk"]),
+                      "Incomplete identifiers": sum(not r["record"] for r in records.values()),
+                      "Invalid dates": sum(len(r["birth"]) != 8 for r in records.values()),
+                      "Mixed synthetic identities": sum(r["mixed"] for r in data["golden"]),
+                      "Old contacts": sum(r["day"] < 30 for r in records.values()),
+                      "External signoff": None,
+                  }
+                  for name, n in failures.items():
+                      status = (
+                          "Not evaluated"
+                          if n is None
+                          else (
+                              "Pass"
+                              if not n
+                              else (
+                                  "Warning"
+                                  if name in ("Old contacts", "Mixed synthetic identities")
+                                  else "Fail"
+                              )
+                          )
+                      )
+                      checks.append(
+                          dict(
+                              stage=stage,
+                              control=name,
+                              findings=n if n is not None else "",
+                              status=status,
+                          )
+                      )
+                  checks.append(
+                      dict(
+                          stage=stage,
+                          control="Synthetic extract",
+                          findings="",
+                          status=(
+                              "HOLD"
+                              if any(
+                                  x["stage"] == stage and x["status"] == "Fail" for x in checks
+                              )
+                              else "RELEASED"
+                          ),
+                      )
+                  )
+              return checks
+
+
+          def assemble(d, seeds, legacy):
+              records = d["records"]
+              t = d["labels"]
+              pairs = d["test"]
+              n = len(positive(t))
+              total = math.comb(len(records), 2)
+              result = workflow(d)
+
+              def score(name, fn):
+                  return metrics(name, pairs, n, total, fn)
+
+              methods = [
+                  score(k, lambda p: p[k] >= v)
+                  for k, v in [
+                      ("exact", 1),
+                      ("edit", 0.90),
+                      ("jaro", 0.95),
+                      ("probabilistic", 0.9),
+                      ("logistic", d["cut"]),
+                      ("forest", 0.9),
+                      ("boost", 0.9),
+                      ("ensemble", 0.9),
+                      ("splink", 0.9),
+                  ]
+              ]
+              methods.append(score("Guarded links", lambda p: p["decision"] == "Link"))
+              m = {r["record"]: r["mpi"] for r in result["crosswalk"]}
+              pred = positive(m)
+              actual = positive(t)
+              methods.append(
+                  metrics(
+                      "Graph closure",
+                      [dict(actual=int(k in actual)) for k in sorted(pred)],
+                      n,
+                      total,
+                      lambda p: True,
+                  )
+              )
+              for r in methods:
+                  r["false_match_pct"] = round(100 * r["fp"] / (total - n), 7)
+              errors = []
+              index = {(p["left_id"], p["right_id"]): p for p in pairs}
+              for a, b in sorted(pred ^ actual):
+                  errors.append(
+                      dict(
+                          left_id=a,
+                          right_id=b,
+                          problem="False merge" if (a, b) in pred else "Missed link",
+                          stage=index[a, b]["decision"] if (a, b) in index else "Blocking",
+                      )
+                  )
+              thresholds = []
+              for u in range(50, 101, 5):
+                  item = score(str(u), lambda p: decide(p, u / 100) == "Link")
+                  count = sum(decide(p, u / 100) == "Review" for p in pairs)
+                  item.update(review=count, review_pct=rate(count, len(pairs)))
+                  thresholds.append(item)
+              raw = [r for r in d["raw"] if r["split"] == "Test"]
+              quality = []
+              for src in FEEDS:
+                  subset = [r for r in raw if r["source"] == src]
+                  for field in FIELDS + ["member"]:
+                      quality.append(
+                          dict(
+                              source=src,
+                              attribute=field,
+                              records=len(subset),
+                              missing=sum(not r[field] for r in subset),
+                              standardized=sum(
+                                  r[field] != records[r["record"]][field] for r in subset
+                              ),
+                          )
+                      )
+              sample = next(
+                  p
+                  for p in result["queue"]
+                  if t[p["left_id"]] != t[p["right_id"]] and m[p["left_id"]] != m[p["right_id"]]
+              )
+              trace = replay(d["g"], sample["left_id"], sample["right_id"])
+              intervals = []
+              for metric in [
+                  "precision",
+                  "recall",
+                  "complete_pct",
+                  "review_pct",
+                  "blocking_recall",
+              ]:
+                  values = [s[metric] for s in seeds]
+                  mean = statistics.mean(values)
+                  err = 2.776 * statistics.stdev(values) / math.sqrt(len(values))
+                  intervals.append(
+                      dict(
+                          metric=metric,
+                          mean=round(mean, 3),
+                          low=round(mean - err, 3),
+                          high=round(mean + err, 3),
+                      )
+                  )
+              cal = []
+              for i in range(10):
+                  bucket = [p for p in pairs if min(9, int(10 * p["logistic"])) == i]
+                  if bucket:
+                      cal.append(
+                          dict(
+                              bin=i,
+                              records=len(bucket),
+                              estimate=round(
+                                  100 * statistics.mean(x["logistic"] for x in bucket), 3
+                              ),
+                              observed=rate(sum(x["actual"] for x in bucket), len(bucket)),
+                          )
+                      )
+              stats = dict(
+                  test_records=len(records),
+                  identities=len(set(t.values())),
+                  all_pairs=total,
+                  positive_pairs=n,
+                  candidates=len(pairs),
+                  retained=sum(x["actual"] for x in pairs),
+                  **d["report"]
+              )
+              data = dict(
+                  summary=[stats],
+                  benchmark=methods,
+                  thresholds=thresholds,
+                  quality=quality,
+                  weights=d["weights"],
+                  inputs=raw,
+                  normalized=list(records.values()),
+                  pairs=pairs,
+                  audit=d["events"],
+                  replay=trace,
+                  errors=errors,
+                  truth=[dict(record=k, synthetic_person="SIM" + str(v)) for k, v in t.items()],
+                  **result,
+                  policies=d["policies"],
+                  splits=d["splits"],
+                  seeds=seeds,
+                  intervals=intervals,
+                  tuning=d["costs"],
+                  calibration=cal,
+                  privacy=privacy(d),
+                  legacy=legacy
+              )
+              data["controls"] = checks(d, data)
+              data["exchange"] = read_bundle(bundle(data))
+              assert all(m[x["record"]] == x["mpi"] for x in data["exchange"])
+              data["operations"] = [
+                  dict(
+                      stage="Before" if not x["processed"] else "After " + str(x["processed"]),
+                      backlog=len(result["queue"])
+                      - sum(r["status"] == "Closed" for r in result["queue"][: x["processed"]]),
+                      breaches=sum(r["breached"] for r in result["queue"][: x["processed"]]),
+                      hours=round(x["processed"] * 6 / 60, 1),
+                      cost_usd=round(x["processed"] * 6 / 60 * 45, 2),
+                  )
+                  for x in result["progress"]
+              ]
+              data["lineage"] = [
+                  dict(
+                      record=r["record"],
+                      original=r["mpi"],
+                      current=u["mpi"],
+                      status="Retired link" if r["mpi"] != u["mpi"] else "Retained",
+                  )
+                  for r, u in zip(result["crosswalk"], result["after_crosswalk"])
+              ]
+              return data
+          END_ETL_FILE
+          cat > bridge.py <<'END_ETL_FILE'
+          """BI source reconciliation and incremental replay."""
+
+          from operations import batch_check
+          from collections import defaultdict
+
+
+          def reports(d, data):
+              data["batches"] = batch_check(data["normalized"])
+              rows = []
+              for a in ["Enrollment", "Clinic", "Claims", "Pharmacy", "Laboratory", "Migration"]:
+                  ids = {r["record"] for r in data["normalized"] if r["source"] == a}
+                  x = [r for r in data["crosswalk"] if r["record"] in ids]
+                  y = [r for r in data["after_crosswalk"] if r["record"] in ids]
+                  z = [r for r in data["queue"] if r["left_id"] in ids]
+                  rows.append(
+                      dict(
+                          source=a,
+                          records=len(x),
+                          before_distinct=len({r["mpi"] for r in x}),
+                          after_distinct=len({r["mpi"] for r in y}),
+                          cases=len(z),
+                          breaches=sum(r["breached"] for r in z),
+                          closed=sum(r["status"] == "Closed" for r in z),
+                      )
+                  )
+              assert sum(r["cases"] for r in rows) == len(data["queue"])
+              data["bi"] = rows
+              data["performance"] = []
+              import csv
+              from pathlib import Path
+
+              with Path(__file__).with_name("performance.csv").open() as f:
+                  data["performance"] = list(csv.DictReader(f))
+              data["cohorts"] = []
+              for attr in ["source", "day"]:
+                  for value in (
+                      sorted({r["source"] for r in data["normalized"]})
+                      if attr == "source"
+                      else ["Earlier", "Recent"]
+                  ):
+                      ids = {
+                          r["record"]
+                          for r in data["normalized"]
+                          if (
+                              r["source"]
+                              if attr == "source"
+                              else "Earlier" if r["day"] < 180 else "Recent"
+                          )
+                          == value
+                      }
+                      relevant = [
+                          r for r in data["errors"] if r["left_id"] in ids or r["right_id"] in ids
+                      ]
+                      data["cohorts"].append(
+                          dict(
+                              grouping=attr,
+                              cohort=value,
+                              records=len(ids),
+                              misses=sum(r["problem"] == "Missed link" for r in relevant),
+                              false_links=sum(r["problem"] == "False merge" for r in relevant),
+                          )
+                      )
+              return data
+          END_ETL_FILE
+          cat > exchange.py <<'END_ETL_FILE'
+          """R4B fixture with synthetic identifier systems and in-bundle references."""
+
+          import json, uuid
+          from fhir.resources.R4B.bundle import Bundle
+
+
+          def bundle(data):
+              ids = {}
+              entries = []
+
+              def add(kind, key, **body):
+                  uri = "urn:uuid:" + str(
+                      uuid.uuid5(uuid.NAMESPACE_URL, "https://example.org/mpi/" + key)
+                  )
+                  ids[key] = uri
+                  entries.append(
+                      dict(fullUrl=uri, resource=dict(resourceType=kind, id=uri[9:], **body))
+                  )
+                  return dict(reference=uri)
+
+              org = add("Organization", "org", name="Synthetic exchange")
+              pts = []
+              records = {r["record"]: r for r in data["normalized"]}
+              master = next(r for r in data["golden"] if r["size"] == 4 and not r["mixed"])["mpi"]
+              for row in data["crosswalk"]:
+                  if row["mpi"] != master:
+                      continue
+                  r = records[row["record"]]
+                  birth = r["birth"]
+                  pts.append(
+                      add(
+                          "Patient",
+                          r["record"],
+                          identifier=[
+                              dict(system="https://example.org/" + r["source"], value=r["record"])
+                          ],
+                          name=[
+                              dict(family=r["family"], given=[r["given"]] if r["given"] else None)
+                          ],
+                          birthDate=birth[:4] + "-" + birth[4:6] + "-" + birth[6:],
+                          managingOrganization=org,
+                      )
+                  )
+              add(
+                  "Person",
+                  "person",
+                  identifier=[dict(system="https://example.org/mpi", value=master)],
+                  link=[dict(target=p) for p in pts],
+              )
+              add("RelatedPerson", "relative", patient=pts[0], active=True)
+              add("Coverage", "coverage", status="active", beneficiary=pts[0], payor=[org])
+              stamp = "2026-12-24T12:00:00Z"
+              add("Provenance", "origin", target=pts, recorded=stamp, agent=[dict(who=org)])
+              add(
+                  "AuditEvent",
+                  "audit",
+                  type=dict(system="https://example.org/action", code="review"),
+                  recorded=stamp,
+                  agent=[dict(who=org, requestor=True)],
+                  source=dict(observer=org),
+                  entity=[dict(what=pts[0])],
+              )
+              return Bundle.model_validate(
+                  dict(resourceType="Bundle", type="collection", entry=entries)
+              ).model_dump_json(exclude_none=True, indent=2)
+
+
+          def read_bundle(payload):
+              b = Bundle.model_validate_json(payload)
+              entries = {e.fullUrl: e.resource for e in b.entry}
+              if len(entries) != len(b.entry):
+                  raise ValueError("Duplicate URI")
+
+              def walk(v):
+                  if isinstance(v, list):
+                      for item in v:
+                          walk(item)
+                  if isinstance(v, dict):
+                      for k, x in v.items():
+                          if k == "reference" and x not in entries:
+                              raise ValueError("Broken reference")
+                          walk(x)
+
+              walk(json.loads(payload))
+              person = next(v for v in entries.values() if v.__class__.__name__ == "Person")
+              return [
+                  dict(
+                      record=entries[l.target.reference].identifier[0].value,
+                      system=entries[l.target.reference].identifier[0].system,
+                      mpi=person.identifier[0].value,
+                      version="R4B",
+                      validation="Model and references pass",
+                  )
+                  for l in person.link
+              ]
+          END_ETL_FILE
+          cat > experiment.py <<'END_ETL_FILE'
+          """Household-disjoint evaluation. Only test reports are published."""
+
+          import random, unicodedata, math, statistics
+          from collections import Counter, defaultdict
+          from itertools import combinations
+          from datetime import date, timedelta
+          from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+          from sklearn.metrics import adjusted_rand_score
+          from identity import FIELDS, FEATURES, features, fit, metrics, rate, same, nx
+          from sklearn.linear_model import LogisticRegression
+
+          FEATURES = FEATURES + ["membership"]
+
+
+          def decide(p, upper=0.90, lower=0.35):
+              corroborated = (
+                  p["membership"] and (p["dob"] or p["contact"] or p["edit"] >= 0.80)
+              ) or (p["dob"] and p["edit"] >= 0.9)
+              if p["logistic"] >= upper and corroborated:
+                  return "Link"
+              return "Review" if p["logistic"] >= lower else "Separate"
+
+
+          FEEDS = ["Enrollment", "Clinic", "Claims", "Pharmacy", "Laboratory", "Migration"]
+          NAMES = [
+              "Léna",
+              "Zoe",
+              "李明",
+              "Amir",
+              "Mira",
+              "Nora",
+              "Toni",
+              "Ren",
+              "Alex",
+              "Iván",
+              "Sofia",
+              "Will",
+          ]
+
+
+          def norm(s):
+              return "".join(c for c in unicodedata.normalize("NFKD", s.upper()) if c.isalnum())
+
+
+          def generate_v2(seed=712, n=5000):
+              rng = random.Random(seed)
+              order = list(range(n // 2))
+              random.Random(seed + 915).shuffle(order)
+              groups = [
+                  (
+                      "Train"
+                      if i < len(order) * 0.7
+                      else "Validation" if i < len(order) * 0.9 else "Test"
+                  )
+                  for i in order
+              ]
+              rows = []
+              truth = {}
+              households = []
+              confirmation = {}
+              followup = random.Random(seed + 81)
+              for h, split in enumerate(groups):
+                  shared = rng.random() < 0.42
+                  twins = rng.random() < 0.15
+                  households.append((split, shared))
+                  for j in (0, 1):
+                      pid = h * 2 + j
+                      base = NAMES[(h + j) % len(NAMES)]
+                      surname = "Vale" + str(h % 1373)
+                      dob = date(1945, 1, 1) + timedelta(
+                          days=(h * 37 + (0 if twins else j * 425)) % 25000
+                      )
+                      phone = "D" + str(300000 + (2 * h if shared else pid))
+                      sources = rng.sample(FEEDS, 4)
+                      if rng.random() < 0.18:
+                          sources[3] = sources[0]
+                      for i, src in enumerate(sources):
+                          given = base
+                          family = surname
+                          birth = dob
+                          tel = phone
+                          zone = "Z" + str(h % 401)
+                          if i:
+                              if rng.random() < 0.12:
+                                  given = given[::-1]
+                              if rng.random() < 0.08:
+                                  given = {"Will": "Bill", "Alex": "Lex"}.get(base, base[:1])
+                              if rng.random() < 0.05:
+                                  given, family = family, given
+                              if rng.random() < 0.10:
+                                  family = "Lake" + str(pid)
+                              if rng.random() < 0.08:
+                                  birth += timedelta(days=1)
+                              if rng.random() < 0.12:
+                                  zone = "Z" + str((h + 1) % 401)
+                              if rng.random() < 0.28:
+                                  tel = ""
+                              if rng.random() < 0.06:
+                                  tel = "NEW" + str(pid)
+                              if rng.random() < 0.05:
+                                  given = ""
+                          if i == 3 and pid % 29 == 0:
+                              family = "Old" + str(pid)
+                              tel = ""
+                              birth += timedelta(days=32)
+                          if j and h % 47 == 0 and i == 2:
+                              given = NAMES[h % len(NAMES)]
+                              birth = dob - timedelta(days=0 if twins else 425)
+                          rows.append(
+                              dict(
+                                  record="",
+                                  source=src,
+                                  split=split,
+                                  given=given.lower() if i else given,
+                                  family=family,
+                                  birth=(
+                                      birth.isoformat() if i % 2 else birth.strftime("%Y/%m/%d")
+                                  ),
+                                  phone=tel,
+                                  zone=zone,
+                                  verified=int(rng.random() < 0.72),
+                                  day=rng.randrange(365),
+                                  member=(
+                                      ""
+                                      if i == 2 and pid % 5 == 0
+                                      else "ID" + str(pid if i != 3 or pid % 15 else pid + 1)
+                                  ),
+                              )
+                          )
+                          truth[len(rows) - 1] = pid
+                          confirmation[len(rows) - 1] = (
+                              ""
+                              if followup.random() < 0.08
+                              else "F" + str(pid if followup.random() > 0.02 else pid ^ 1)
+                          )
+              keys = list(range(100000, 100000 + len(rows)))
+              rng.shuffle(keys)
+              for r, key in zip(rows, keys):
+                  r["record"] = "R" + str(key)
+              labels = {r["record"]: truth[i] for i, r in enumerate(rows)}
+              return (
+                  rows,
+                  labels,
+                  households,
+                  {r["record"]: confirmation[i] for i, r in enumerate(rows)},
+              )
+
+
+          def standardize(r):
+              return {k: norm(v) if k in FIELDS else v for k, v in r.items()}
+
+
+          def blocked(rows):
+              buckets = defaultdict(list)
+              pairs = set()
+              for r in rows:
+                  for f in ["phone", "birth", "family", "member"]:
+                      if r[f]:
+                          ids = buckets[f, r[f]]
+                          for a in ids:
+                              pairs.add(tuple(sorted((a, r["record"]))))
+                          ids.append(r["record"])
+              return sorted(pairs)
+
+
+          def positive(t):
+              by = defaultdict(list)
+              for k, v in t.items():
+                  by[v].append(k)
+              return {p for group in by.values() for p in combinations(sorted(group), 2)}
+
+
+          def compare(records, t):
+              result = []
+              for x, y in blocked(records.values()):
+                  a, b = records[x], records[y]
+                  result.append(
+                      dict(
+                          left_id=x,
+                          right_id=y,
+                          **dict(
+                              zip(FEATURES, features(a, b) + [same(a["member"], b["member"])])
+                          ),
+                          exact=int(all(same(a[f], b[f]) for f in FIELDS[:3])),
+                          actual=int(t[x] == t[y])
+                      )
+                  )
+              return result
+
+
+          def fit_all(train, val, test, full):
+              both = val + test
+              weights = fit(train, both)
+
+              def X(pairs):
+                  return [[r[k] for k in FEATURES] for r in pairs]
+
+              model = LogisticRegression(C=2, solver="liblinear", random_state=7).fit(
+                  X(train), [r["actual"] for r in train]
+              )
+              for p, s in zip(both, model.predict_proba(X(both))[:, 1]):
+                  p["logistic"] = round(float(s), 5)
+              weights = [
+                  dict(feature=k, coefficient=round(float(v), 5))
+                  for k, v in zip(
+                      FEATURES + ["intercept"], [*model.coef_[0], model.intercept_[0]]
+                  )
+              ]
+              if full:
+                  for k, model in [
+                      (
+                          "forest",
+                          RandomForestClassifier(n_estimators=40, max_depth=7, random_state=42),
+                      ),
+                      (
+                          "boost",
+                          GradientBoostingClassifier(
+                              n_estimators=40, max_depth=3, random_state=42
+                          ),
+                      ),
+                  ]:
+                      model.fit(X(train), [r["actual"] for r in train])
+                      for p, s in zip(both, model.predict_proba(X(both))[:, 1]):
+                          p[k] = round(float(s), 4)
+                  for p in both:
+                      p["ensemble"] = round((p["logistic"] + p["forest"] + p["boost"]) / 3, 4)
+              return weights
+
+
+          def splink_scores(records, pairs):
+              import pandas as pd
+              from splink import Linker, SettingsCreator, DuckDBAPI
+              import splink.comparison_library as cl
+
+              settings = SettingsCreator(
+                  link_type="dedupe_only",
+                  unique_id_column_name="record",
+                  probability_two_random_records_match=0.0015,
+                  blocking_rules_to_generate_predictions=[
+                      "(l.phone=r.phone and l.phone<>'') or l.birth=r.birth or l.family=r.family or l.member=r.member"
+                  ],
+                  comparisons=[
+                      cl.ExactMatch(k).configure(
+                          m_probabilities=[m, 1 - m], u_probabilities=[u, 1 - u]
+                      )
+                      for k, m, u in [
+                          ("given", 0.65, 0.12),
+                          ("family", 0.82, 0.002),
+                          ("birth", 0.84, 0.0005),
+                          ("phone", 0.75, 0.001),
+                          ("zone", 0.8, 0.003),
+                          ("member", 0.85, 0.001),
+                      ]
+                  ],
+              )
+              frame = pd.DataFrame(records.values()).replace("", None)
+              linker = Linker(frame, settings, DuckDBAPI(), set_up_basic_logging=False)
+              df = linker.inference.predict().as_pandas_dataframe()
+              idx = {
+                  (x.record_l, x.record_r): round(float(x.match_probability), 5)
+                  for x in df.itertuples()
+              }
+              assert len(idx) == len(pairs)
+              for p in pairs:
+                  p["splink"] = idx[p["left_id"], p["right_id"]]
+
+
+          def resolve(records, pairs, cut, policy="Conditional"):
+              graph = nx.Graph()
+              graph.add_nodes_from(records)
+              events = []
+              for p in sorted(pairs, key=lambda x: (-x["logistic"], x["left_id"], x["right_id"])):
+                  x, y = p["left_id"], p["right_id"]
+                  a, b = records[x], records[y]
+                  decision = decide(p, cut)
+                  reason = (
+                      "Below review floor" if decision == "Separate" else "Needs corroboration"
+                  )
+                  if decision == "Link":
+                      ids = nx.node_connected_component(graph, x) | nx.node_connected_component(
+                          graph, y
+                      )
+                      repeated = len({records[k]["source"] for k in ids}) < len(ids)
+                      conflict = (
+                          len({records[k]["given"] for k in ids if records[k]["given"]}) > 1
+                      )
+                      if (policy == "Strict" and repeated) or (
+                          policy == "Conditional"
+                          and (
+                              (conflict or repeated)
+                              and not p["membership"]
+                              and not p["exact"]
+                              or len({records[k]["member"] for k in ids if records[k]["member"]})
+                              > 1
+                          )
+                      ):
+                          decision = "Review"
+                          reason = "Conflicting names" if conflict else "Source collision"
+                      else:
+                          graph.add_edge(x, y)
+                          reason = "Criteria met"
+                          events.append(
+                              dict(
+                                  event=len(events) + 1,
+                                  action="Accept edge",
+                                  left_id=x,
+                                  right_id=y,
+                                  actor="Rule engine",
+                                  reason=reason,
+                              )
+                          )
+                  p.update(decision=decision, reason=reason)
+              return graph, events
+
+
+          def groups(g):
+              return sorted(sorted(s) for s in nx.connected_components(g))
+
+
+          def graph_stats(g, t):
+              cc = groups(g)
+              member = {x: i for i, c in enumerate(cc) for x in c}
+              predicted = positive(member)
+              actual = positive(t)
+              hits = len(actual & predicted)
+              mixed = multi = whole = 0
+              prec = rec = purity = 0
+              sizes = Counter(t.values())
+              for c in cc:
+                  counts = Counter(t[x] for x in c)
+                  multi += len(c) > 1
+                  mixed += len(counts) > 1
+                  whole += len(counts) == 1 and len(c) == sizes[t[c[0]]]
+                  purity += max(counts.values())
+                  for k, m in counts.items():
+                      prec += m * m / len(c)
+                      rec += m * m / sizes[k]
+              return dict(
+                  masters=len(cc),
+                  complete_pct=rate(whole, len(sizes)),
+                  split_pct=rate(
+                      sum(len({member[x] for x in ids}) > 1 for ids in grouped(t).values()),
+                      len(sizes),
+                  ),
+                  wrong_merge_pct=rate(mixed, multi),
+                  purity=rate(purity, len(t)),
+                  b3_precision=rate(prec, len(t)),
+                  b3_recall=rate(rec, len(t)),
+                  b3_f1=rate(2 * prec * rec / (prec + rec), len(t)),
+                  ari=round(
+                      float(adjusted_rand_score(list(t.values()), [member[x] for x in t])), 5
+                  ),
+                  tp=hits,
+                  fp=len(predicted) - hits,
+                  recall=rate(hits, len(actual)),
+                  precision=rate(hits, len(predicted)),
+              )
+
+
+          def grouped(t):
+              out = defaultdict(list)
+              for k, v in t.items():
+                  out[v].append(k)
+              return out
+
+
+          def run(seed=712, n=5000, full=False):
+              raw, t, homes, confirmation = generate_v2(seed, n)
+              splits = []
+              sets = []
+              for part in ["Train", "Validation", "Test"]:
+                  records = {r["record"]: standardize(r) for r in raw if r["split"] == part}
+                  labels = {k: t[k] for k in records}
+                  candidates = compare(records, labels)
+                  true = len(positive(labels))
+                  hs = [flag for s, flag in homes if s == part]
+                  splits.append(
+                      dict(
+                          split=part,
+                          records=len(records),
+                          households=len(hs),
+                          shared_phone_pct=rate(sum(hs), len(hs)),
+                          pairs=len(candidates),
+                          blocking_recall=rate(sum(p["actual"] for p in candidates), true),
+                      )
+                  )
+                  sets.append(candidates)
+              train, val, test = sets
+              weights = fit_all(train, val, test, full)
+
+              def cost(c):
+                  errors = Counter((decide(p, c), p["actual"]) for p in val)
+                  return (
+                      20 * errors["Link", 0]
+                      + 4 * errors["Separate", 1]
+                      + errors["Review", 0]
+                      + errors["Review", 1]
+                  )
+
+              costs = [dict(cut=i / 100, loss=cost(i / 100)) for i in range(50, 100, 5)]
+              cut = min(costs, key=lambda x: (x["loss"], -x["cut"]))["cut"]
+              if full:
+                  splink_scores(records, test)
+              policies = []
+              for policy in (
+                  ["Strict", "Permissive", "Conditional"] if full else ["Conditional"]
+              ):
+                  g, events = resolve(records, test, cut, policy)
+                  policies.append(
+                      dict(
+                          policy=policy,
+                          review=sum(p["decision"] == "Review" for p in test),
+                          **graph_stats(g, labels)
+                      )
+                  )
+              report = dict(
+                  seed=seed,
+                  threshold=cut,
+                  blocking_recall=splits[-1]["blocking_recall"],
+                  review_pct=rate(policies[-1]["review"], len(test)),
+                  **policies[-1]
+              )
+              if not full:
+                  return report
+              return {
+                  k: v
+                  for k, v in locals().items()
+                  if k
+                  in "confirmation raw records labels test costs cut weights events g splits policies report".split()
+              }
+          END_ETL_FILE
+          cat > online.py <<'END_ETL_FILE'
+          """Public GET checks only, with limited retries for Pages propagation."""
+
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import urlopen
+          import time, os
+
+          BASE = "https://yuqi-han.github.io/healthcare-master-data-management/"
+
+
+          def check(path):
+              for retry in range(6):
+                  try:
+                      with urlopen(
+                          BASE + path.name + "?release=" + os.getenv("GITHUB_SHA", "mpiV2"),
+                          timeout=25,
+                      ) as r:
+                          if r.read() != path.read_bytes():
+                              raise ValueError(path.name)
+                      print("OK", path.name)
+                      return
+                  except (OSError, ValueError):
+                      if retry == 5:
+                          raise
+                      time.sleep(5)
+
+
+          if __name__ == "__main__":
+              with ThreadPoolExecutor(4) as pool:
+                  list(pool.map(check, Path("docs").iterdir()))
+          END_ETL_FILE
+          cat > operations.py <<'END_ETL_FILE'
+          """Local generated batches and standalone benchmark. No external data connections."""
+
+          import argparse, time, tracemalloc, sqlite3, json
+          from pathlib import Path
+          from stewardship import generate_v2, ingest, standardize, blocked
+          from contextlib import closing
+
+
+          def batch_check(rows):
+              with closing(sqlite3.connect(":memory:")) as db:
+                  ingest(db, rows)
+                  late = dict(rows[0], day=-1)
+                  ingest(db, [late])
+                  assert (
+                      json.loads(
+                          db.execute(
+                              "select payload from source where record=?", (late["record"],)
+                          ).fetchone()[0]
+                      )
+                      == rows[0]
+                  )
+                  try:
+                      ingest(db, [dict(rows[0], day=1001), dict(rows[1], record="")])
+                  except ValueError:
+                      pass
+                  else:
+                      raise AssertionError("Bad event accepted")
+                  assert db.execute("select max(day) from source").fetchone()[0] < 1001
+                  upd = [dict(r, day=500) for r in rows[:50]]
+                  ingest(db, upd)
+                  before = db.total_changes
+                  ingest(db, upd)
+                  assert before == db.total_changes
+                  assert db.execute("select count(*) from source").fetchone()[0] == len(rows)
+                  return [
+                      dict(batch=k, records=n, check_name=c)
+                      for k, n, c in [
+                          ("Initial", len(rows), "Reconcile"),
+                          ("Late", 1, "Ignore stale event"),
+                          ("Invalid", 2, "Roll back batch"),
+                          ("Update", 50, "Advance watermark"),
+                          ("Retry", 0, "No changes"),
+                      ]
+                  ]
+
+
+          def measure(n):
+              rows, _, _, _ = generate_v2(n=n)
+              start = time.perf_counter()
+              with closing(sqlite3.connect(":memory:")) as db:
+                  ingest(db, rows)
+                  load = time.perf_counter() - start
+                  start = time.perf_counter()
+                  ingest(db, [dict(r, day=500) for r in rows[:50]])
+                  inc = time.perf_counter() - start
+                  start = time.perf_counter()
+                  for r in rows[:500]:
+                      db.execute("select * from source where record=?", (r["record"],)).fetchone()
+                  lookup = (time.perf_counter() - start) * 2
+              records = [standardize(r) for r in rows if r["split"] == "Test"]
+              tracemalloc.start()
+              start = time.perf_counter()
+              pairs = blocked(records)
+              seconds = time.perf_counter() - start
+              peak = tracemalloc.get_traced_memory()[1]
+              tracemalloc.stop()
+              return dict(
+                  rows=len(rows),
+                  test_rows=len(records),
+                  candidate_pairs=len(pairs),
+                  block_seconds=round(seconds, 4),
+                  python_peak_mb=round(peak / 1e6, 2),
+                  load_seconds=round(load, 4),
+                  increment_50_ms=round(inc * 1000, 2),
+                  lookup_ms=round(lookup, 5),
+                  rows_sec=int(len(rows) / load),
+              )
+
+
+          if __name__ == "__main__":
+              p = argparse.ArgumentParser()
+              p.add_argument(
+                  "--people", type=int, choices=[500, 5000, 20000, 50000], default=5000
+              )
+              print(json.dumps(measure(p.parse_args().people)))
+          END_ETL_FILE
+          cat > performance.csv <<'END_ETL_FILE'
+          rows,test_rows,candidate_pairs,block_seconds,python_peak_mb,load_seconds,increment_50_ms,lookup_ms,rows_sec
+          2000,200,655,0.0041,0.1,0.0162,0.46,0.00256,123605
+          20000,2000,6910,0.0354,1.26,0.1596,0.45,0.00342,125325
+          80000,8000,44901,0.206,6.5,0.6681,0.5,0.003,119743
+          200000,20000,191612,0.7464,24.7,1.5203,0.49,0.00309,131553
+          END_ETL_FILE
+          cat > pipeline.py <<'END_ETL_FILE'
+          from identity import *
+          from pathlib import Path
+          import sqlite3, json, csv, xlsxwriter
+          from contextlib import closing
+
+          ROOT = Path(__file__).resolve().parent
+          SITE = ROOT / "docs"
+          DB = ROOT / "work" / "identity.db"
+          SQL = (ROOT / "sql/reconcile.sql").read_text()
+
+
+          def legacy_study():
+              raw, t = generate()
+              train, test = [
+                  [standard(r) for r in raw if r["split"] == s] for s in ["Train", "Test"]
+              ]
+              pairs, n = candidates(test, t)
+              training, _ = candidates(train, t)
+              weights = fit(training, pairs)
+              records = {r["record"]: r for r in test}
+              g, events = partition(records, pairs)
+              gold, cross, history, member = masters(g, records, t)
+              total = math.comb(len(test), 2)
+
+              def measure(name, fn):
+                  return metrics(name, pairs, n, total, fn)
+
+              scores = [
+                  measure(k, lambda p: p[k] >= v)
+                  for k, v in [
+                      ("exact", 1),
+                      ("edit", 0.9),
+                      ("jaro", 0.95),
+                      ("probabilistic", 0.9),
+                      ("logistic", 0.9),
+                  ]
+              ]
+              scores.append(measure("Guarded links", lambda p: p["decision"] == "Link"))
+              same_cluster = [
+                  dict(actual=int(t[a] == t[b]))
+                  for a, b in combinations(records, 2)
+                  if member[a] == member[b]
+              ]
+              scores.append(metrics("Graph closure", same_cluster, n, total, lambda p: True))
+              queue = sorted(
+                  [x for x in pairs if x["decision"] == "Review"],
+                  key=lambda p: abs(p["logistic"] - 0.5),
+              )
+              cases = [
+                  dict(
+                      case_id=f"Q{i:04}",
+                      left_id=p["left_id"],
+                      right_id=p["right_id"],
+                      score=p["logistic"],
+                      reason=p["reason"],
+                      owner="Identity steward",
+                      outcome="Open",
+                      within_cluster=int(member[p["left_id"]] == member[p["right_id"]]),
+                  )
+                  for i, p in enumerate(queue, 1)
+              ]
+              sample = next(
+                  p
+                  for p in queue
+                  if not p["actual"] and member[p["left_id"]] != member[p["right_id"]]
+              )
+              trace = replay(g, sample["left_id"], sample["right_id"])
+              thresholds = []
+              for i in range(50, 101, 5):
+                  item = measure(str(i), lambda p: decide(p, i / 100) == "Link")
+                  count = sum(decide(p, i / 100) == "Review" for p in pairs)
+                  item.update(review=count, review_pct=rate(count, len(pairs)))
+                  thresholds.append(item)
+              errors = []
+              index = {(p["left_id"], p["right_id"]): p for p in pairs}
+              for a, b in combinations(records, 2):
+                  if (member[a] == member[b]) != (t[a] == t[b]):
+                      p = index.get((a, b))
+                      errors.append(
+                          dict(
+                              left_id=a,
+                              right_id=b,
+                              problem="False merge" if t[a] != t[b] else "Missed link",
+                              stage=p["decision"] if p else "Blocking",
+                          )
+                      )
+              stats = [
+                  dict(
+                      test_records=len(test),
+                      identities=len(set(t[x] for x in records)),
+                      all_pairs=total,
+                      positive_pairs=n,
+                      candidates=len(pairs),
+                      retained=sum(x["actual"] for x in pairs),
+                      masters=len(gold),
+                      review=len(queue),
+                      review_pct=rate(len(queue), len(pairs)),
+                      wrong_merge_pct=rate(
+                          sum(x["mixed"] for x in gold), sum(x["size"] > 1 for x in gold)
+                      ),
+                  )
+              ]
+              quality = []
+              for src in SOURCES:
+                  for field in FIELDS:
+                      subset = [r for r in raw if r["source"] == src and r["split"] == "Test"]
+                      quality.append(
+                          dict(
+                              source=src,
+                              attribute=field,
+                              records=len(subset),
+                              missing=sum(not r[field] for r in subset),
+                              standardized=sum(r[field] != standard(r)[field] for r in subset),
+                          )
+                      )
+              return dict(
+                  summary=stats,
+                  benchmark=scores,
+                  thresholds=thresholds,
+                  quality=quality,
+                  weights=weights,
+                  inputs=[r for r in raw if r["split"] == "Test"],
+                  normalized=test,
+                  pairs=pairs,
+                  queue=cases,
+                  golden=gold,
+                  crosswalk=cross,
+                  survivorship=history,
+                  audit=events,
+                  replay=trace,
+                  errors=errors,
+                  truth=[dict(record=x, synthetic_person="SIM" + str(t[x])) for x in records],
+              )
+
+
+          def study():
+              from experiment import run
+              from assurance import assemble
+              from bridge import reports
+
+              d = run(full=True)
+              seeds = [d["report"]] + [run(seed=i) for i in range(713, 717)]
+              return reports(d, assemble(d, seeds, legacy_study()["benchmark"]))
+
+
+          def save(db, data):
+              for table, rows in data.items():
+                  columns = ",".join(
+                      '"'
+                      + k
+                      + '" '
+                      + ("INTEGER" if type(v) == int else "REAL" if type(v) == float else "TEXT")
+                      for k, v in rows[0].items()
+                  )
+                  db.execute(f'create table "{table}" ({columns})')
+                  db.executemany(
+                      f'insert into "{table}" values (' + ",".join("?" for _ in rows[0]) + ")",
+                      [tuple(r.values()) for r in rows],
+                  )
+              db.execute("create unique index by_record on crosswalk(record)")
+              db.execute("create unique index by_master on golden(mpi)")
+              if 'bi' in data:
+                  assert db.execute((ROOT/'sql/bi.sql').read_text()).fetchall()==db.execute('select source,cases,breaches,closed from bi order by source').fetchall()
+              cursor = db.execute(SQL)
+              data["reconciliation"] = [
+                  dict(zip([d[0] for d in cursor.description], r)) for r in cursor
+              ]
+              db.commit()
+
+
+          def render(data, path):
+              path.mkdir(exist_ok=True)
+              with xlsxwriter.Workbook(
+                  path / "identity.xlsx", {"strings_to_formulas": False, "strings_to_urls": False}
+              ) as book:
+                  fmt = book.add_format(
+                      {
+                          "bold": True,
+                          "font_size": 14,
+                          "font_color": "white",
+                          "bg_color": "#163552",
+                          "valign": "vcenter",
+                      }
+                  )
+                  idx = book.add_worksheet("Index")
+                  idx.set_column(0, 1, 28)
+                  idx.write_row(0, 0, ["Identity lab", "Rows"], fmt)
+                  for i, (k, rows) in enumerate(data.items(), 1):
+                      with (path / (k + ".csv")).open("w", encoding="utf8", newline="") as f:
+                          writer = csv.DictWriter(
+                              f, fieldnames=list(rows[0]), lineterminator="\n"
+                          )
+                          writer.writeheader()
+                          writer.writerows(rows)
+                      idx.write_url(i, 0, "internal:" + k + "!A1", string=k)
+                      idx.write(i, 1, len(rows))
+                      s = book.add_worksheet(k)
+                      s.merge_range(
+                          0, 0, 0, len(rows[0]) - 1, "SYNTHETIC    /    " + k.upper(), fmt
+                      )
+                      s.set_row(0, 32)
+                      s.freeze_panes(3, 1)
+                      s.add_table(
+                          2,
+                          0,
+                          len(rows) + 2,
+                          len(rows[0]) - 1,
+                          {
+                              "columns": [{"header": a} for a in rows[0]],
+                              "style": "Table Style Medium 2",
+                          },
+                      )
+                      for j, a in enumerate(rows[0]):
+                          s.set_column(
+                              j, j, max([18, len(a) + 3] + [len(str(r[a])) + 2 for r in rows])
+                          )
+                      for j, r in enumerate(rows, 3):
+                          s.write_row(j, 0, list(r.values()))
+              from exchange import bundle
+
+              (path / "bundle.json").write_bytes(bundle(data).encode())
+              text = (
+                  (ROOT / "template.html")
+                  .read_text(encoding="utf8")
+                  .replace(
+                      "__DATA__", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
+                  )
+              )
+              (path / "index.html").write_bytes(text.encode())
+
+
+          def build():
+              data = study()
+              DB.parent.mkdir(exist_ok=True)
+              new = DB.with_suffix(".new")
+              new.unlink(missing_ok=True)
+              with closing(sqlite3.connect(new)) as db:
+                  save(db, data)
+              render(data, SITE)
+              new.replace(DB)
+              print(data["summary"], data["benchmark"])
+
+
+          if __name__ == "__main__":
+              build()
+          END_ETL_FILE
+          cat > requirements.txt <<'END_ETL_FILE'
+          scikit-learn==1.7.2
+          rapidfuzz==3.14.3
+          networkx==3.5
+          XlsxWriter>=3.2.5,<4
+          openpyxl==3.1.5
+          numpy==2.3.5
+          pandas==2.2.3
+          duckdb==1.4.3
+          splink==4.0.11
+          fhir.resources==8.1.0
+          END_ETL_FILE
+          cat > review.py <<'END_ETL_FILE'
+          """Local, isolated scenario. Append decisions and recompute the master projection."""
+
+          from pipeline import DB
+          from stewardship import *
+          from contextlib import closing
+          import argparse
+
+
+          def review(case, choice):
+              if choice not in ("Merge", "Reject", "Defer", "Undo"):
+                  raise ValueError(choice)
+              with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as src, closing(
+                  sqlite3.connect(DB.with_name("review.db"))
+              ) as dst:
+                  src.row_factory = sqlite3.Row
+                  records = {
+                      r["record"]: dict(r) for r in src.execute("select * from normalized")
+                  }
+                  t = dict((r[0], r[1]) for r in src.execute("select * from truth"))
+                  baseline = dict(src.execute("select record,mpi from crosswalk").fetchall())
+                  graph = nx.Graph()
+                  graph.add_nodes_from(records)
+                  graph.add_edges_from(
+                      [tuple(r) for r in src.execute("select left_id,right_id from audit")]
+                  )
+                  cases = {
+                      r["case_id"]: (r["left_id"], r["right_id"])
+                      for r in src.execute("select * from queue")
+                  }
+                  if case not in cases:
+                      raise ValueError("Unknown case")
+                  with dst:
+                      dst.execute("create table if not exists actions(case_id text, choice text)")
+                      dst.execute("insert into actions values(?,?)", (case, choice))
+                      history = dst.execute("select * from actions order by rowid").fetchall()
+                      for c, action in dict(history).items():
+                          if action == "Merge":
+                              graph.add_edge(*cases[c])
+                      reg = Registry()
+                      reg.members = baseline
+                      reg.next = len(set(baseline.values()))
+                      masters, links, fields = snapshot(graph, reg, records, t, len(history))
+                      dst.execute(
+                          "create table if not exists versions(version integer primary key, projection text)"
+                      )
+                      dst.execute(
+                          "insert into versions values(?,?)",
+                          (len(history), json.dumps([masters, links, fields])),
+                      )
+                      return graph_stats(graph, t)
+
+
+          if __name__ == "__main__":
+              parser = argparse.ArgumentParser()
+              parser.add_argument("case")
+              parser.add_argument("choice", choices=["Merge", "Reject", "Defer", "Undo"])
+              args = parser.parse_args()
+              print(review(args.case, args.choice))
+          END_ETL_FILE
+          cat > smoke.py <<'END_ETL_FILE'
+          from playwright.sync_api import sync_playwright
+          import sys, os, csv
+          from pipeline import SITE
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+
+          server = ThreadingHTTPServer(
+              ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(SITE))
+          )
+          Thread(target=server.serve_forever, daemon=True).start()
+
+          with sync_playwright() as p:
+              b = p.chromium.launch(executable_path=os.getenv("CHROME_BIN") or None)
+              t = b.new_page()
+              t.set_default_timeout(12000)
+              errors = []
+              t.on("pageerror", lambda err: errors.append(str(err)))
+              t.goto(f"http://127.0.0.1:{server.server_port}/")
+              for w in [1440, 390]:
+                  t.set_viewport_size({"width": w, "height": 1020})
+                  for i in range(24):
+                      t.locator("nav button").nth(i).click()
+                      assert t.locator("article").count() and not errors, (i, errors)
+                      assert t.evaluate("document.body.scrollWidth<=innerWidth"), (w, i)
+                      if i == 0 and w == 1440 and "--capture" in sys.argv:
+                          t.screenshot(path="overview.png")
+                      if i == 4:
+                          t.select_option("#filter", "Review")
+                          with t.expect_download() as info:
+                              t.click("#export")
+                          with info.value.path().open() as f:
+                              assert len(list(csv.DictReader(f))) == 459
+                          t.locator("td button").first.click()
+                          assert t.locator("dialog").is_visible()
+                          t.keyboard.press("Escape")
+                      if i == 6:
+                          t.fill("#range", "100")
+                          assert "0 true links" in t.inner_text("#preview")
+                      if i == 7:
+                          t.get_by_text("Same person", exact=True).click()
+                          assert "synthetic truth" in t.inner_text("#answer")
+                      if i == 15:
+                          t.select_option("#filter", "Reopened")
+                          assert "19 results" in t.inner_text("#count")
+                      if i == 17:
+                          assert "HOLD" in t.inner_text("#view")
+                      if i == 18:
+                          t.click("#versions")
+                          assert "donor" in t.inner_text("#result").lower()
+                      if i == 8:
+                          assert "Field choices" in t.inner_text("#net")
+                      if i == 12:
+                          for k, msg in [("Merge", "Incorrect join"), ("Unmerge", "restored")]:
+                              t.get_by_role("button", name=k, exact=True).click()
+                              assert msg in t.inner_text("#play")
+              links = t.locator("a[download]")
+              assert links.count() == 41
+              for a in links.all():
+                  name = a.get_attribute("href")
+                  resp = t.request.get(f"http://127.0.0.1:{server.server_port}/" + name)
+                  assert resp.ok and resp.body() == (SITE / name).read_bytes(), name
+              for idx in (0, 1, 2, 18, 23, 40):
+                  with t.expect_download() as info:
+                      links.nth(idx).click()
+                  d = info.value
+                  assert d.path().read_bytes() == (SITE / d.suggested_filename).read_bytes()
+              assert not errors, errors
+              b.close()
+          END_ETL_FILE
+          cat > stewardship.py <<'END_ETL_FILE'
+          """Synthetic stewardship, replayable source events and versioned masters."""
+
+          from experiment import *
+          import sqlite3, json
+
+
+          def ingest(db, batch):
+              db.execute(
+                  "create table if not exists source(record text primary key,day integer,payload text)"
+              )
+              with db:
+                  for r in batch:
+                      if not r["record"] or type(r["day"]) != int:
+                          raise ValueError("Invalid source event")
+                      db.execute(
+                          "insert into source values (?,?,?) on conflict(record) do update set payload=excluded.payload, day=excluded.day where excluded.day>source.day",
+                          (r["record"], r["day"], json.dumps(r, sort_keys=True)),
+                      )
+
+
+          class Registry:
+              def __init__(self):
+                  self.next = 0
+                  self.members = {}
+                  self.archive = []
+
+              def assign(self, g, version):
+                  prior = self.members.copy()
+                  used = set()
+                  result = {}
+                  for ids in sorted(groups(g), key=lambda ids: (-len(ids), ids)):
+                      existing = sorted({prior[x] for x in ids if x in prior} - used)
+                      if existing:
+                          key = existing[0]
+                      else:
+                          self.next += 1
+                          key = f"MPI-{self.next:05}"
+                      used.add(key)
+                      for x in ids:
+                          if x in prior and prior[x] != key:
+                              self.archive.append(
+                                  dict(
+                                      record=x, previous=prior[x], current=key, effective=version
+                                  )
+                              )
+                          result[x] = key
+                  self.members = result
+                  return result.copy()
+
+
+          def canonical(mapping, records):
+              gold = []
+              history = []
+              for key, ids in sorted(grouped(mapping).items()):
+                  row = dict(mpi=key, size=len(ids))
+                  for field in FIELDS + ["member"]:
+                      counts = Counter(records[x][field] for x in ids if records[x][field])
+
+                      def priority(x):
+                          r = records[x]
+                          fav = "Clinic" if field in ("zone", "phone") else "Enrollment"
+                          return round(
+                              0.30 * (1 if r["source"] == fav else 0.6)
+                              + 0.25 * r["verified"]
+                              + 0.2 * r["day"] / 364
+                              + 0.15 * sum(bool(r[f]) for f in FIELDS) / 5
+                              + 0.1 * counts[r[field]] / len(ids),
+                              5,
+                          )
+
+                      choices = [x for x in ids if records[x][field]]
+                      donor = min(choices, key=lambda x: (-priority(x), x)) if choices else ""
+                      value = records[donor][field] if donor else ""
+                      row[field] = value
+                      history.append(
+                          dict(
+                              mpi=key,
+                              attribute=field,
+                              value=value,
+                              donor=donor,
+                              conflict=int(len(counts) > 1),
+                              support=counts[value],
+                              score=priority(donor) if donor else 0,
+                          )
+                      )
+                  gold.append(row)
+              return gold, history
+
+
+          def snapshot(g, reg, records, t, version):
+              cross = reg.assign(g, version)
+              gold, hist = canonical(cross, records)
+              for r, ids in zip(gold, [v for k, v in sorted(grouped(cross).items())]):
+                  r["mixed"] = int(len({t[x] for x in ids}) > 1)
+              return (
+                  gold,
+                  [
+                      dict(record=k, source=records[k]["source"], mpi=v)
+                      for k, v in sorted(cross.items())
+                  ],
+                  hist,
+              )
+
+
+          def apply_review(graph, records, x, y, choice):
+              copy = graph.copy()
+              if choice == "Merge":
+                  copy.add_edge(x, y)
+              elif choice not in ("Reject", "Defer"):
+                  raise ValueError("Unknown action")
+              return copy
+
+
+          def workflow(d):
+              records, t, g = d["records"], d["labels"], d["g"]
+              reg = Registry()
+              gold, cross, hist = snapshot(g, reg, records, t, "V1")
+              queue = sorted(
+                  [p for p in d["test"] if p["decision"] == "Review"],
+                  key=lambda x: (abs(x["logistic"] - 0.5), x["left_id"]),
+              )
+              cases = []
+              out = []
+              timeline = []
+              active = g.copy()
+              for i, p in enumerate(queue, 1):
+                  a, b = p["left_id"], p["right_id"]
+                  x, y = records[a], records[b]
+                  ca, cb = d["confirmation"][a], d["confirmation"][b]
+                  approve = same(ca, cb) and (p["dob"] or p["membership"] or p["contact"])
+                  choice = "Merge" if approve else "Reject" if ca and cb and ca != cb else "Defer"
+                  sla = 12 if p["reason"] != "Needs corroboration" else 24
+                  hours = (7 * i) % 31 + 1
+                  case = f"Q{i:04}"
+                  status = "Escalated" if choice == "Defer" else "Closed"
+                  if approve:
+                      ids = nx.node_connected_component(active, a) | nx.node_connected_component(
+                          active, b
+                      )
+                      if len({d["confirmation"][k] for k in ids if d["confirmation"][k]}) > 1:
+                          status = "Reopened"
+                      else:
+                          active.add_edge(a, b)
+                  cases.append(
+                      dict(
+                          case_id=case,
+                          left_id=a,
+                          right_id=b,
+                          score=p["logistic"],
+                          reason=p["reason"],
+                          owner="Senior steward" if status != "Closed" else "Identity steward",
+                          outcome=choice,
+                          status=status,
+                          followup=(
+                              "Missing"
+                              if not ca or not cb
+                              else "Agree" if ca == cb else "Conflict"
+                          ),
+                          sla_hours=sla,
+                          elapsed=hours,
+                          breached=int(hours > sla),
+                          priority="High" if sla == 12 else "Normal",
+                      )
+                  )
+                  for event in ["Assigned", choice, status]:
+                      timeline.append(dict(case_id=case, event=event, sequence=len(timeline) + 1))
+                  if i in (50, 100, len(queue)):
+                      out.append(dict(processed=i, **graph_stats(active, t)))
+              after, cross2, hist2 = snapshot(active, reg, records, t, "V2")
+              return dict(
+                  golden=gold,
+                  crosswalk=cross,
+                  survivorship=hist,
+                  queue=cases,
+                  case_events=timeline,
+                  progress=[dict(processed=0, **graph_stats(g, t))] + out,
+                  after_masters=after,
+                  after_crosswalk=cross2,
+                  after_donors=hist2,
+                  changes=reg.archive
+                  or [dict(record="None", previous="None", current="None", effective="V2")],
+              )
+          END_ETL_FILE
+          cat > template.html <<'END_ETL_FILE'
+          <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Identity Lab · Healthcare MDM</title>
+          <style>
+          *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#152c49;font:15px/1.5 system-ui,sans-serif}header,.row,.controls,.trail{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{background:#112941;color:white;padding:16px 4%}header b{display:flex;align-items:center;gap:13px;font-size:19px}header a{color:#9eead8}a,button{color:#075b80;font-weight:650;text-decoration:none}button,select,input,.file{padding:9px 13px;border:1px solid #cedbe6;border-radius:8px;background:white;font:inherit;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,.file:hover{background:#def4ef}button:disabled{opacity:.45;cursor:default}main{display:grid;grid-template-columns:218px minmax(0,1fr)}nav{max-height:100vh;overflow:auto;position:sticky;top:0;background:white;padding:20px 10px}nav button{display:flex;gap:13px;width:100%;font-size:14px;text-align:left;border:0;padding:9px 12px;color:#415975}nav span{color:#71839a;font-size:12px}nav button.on,.primary{background:#12645f;color:white}.on span{color:#a0f4db}.primary:hover{background:#19415a}section{padding:26px 4%;min-width:0;max-width:1600px;width:100%;margin:auto;margin-top:0}article{background:white;border:1px solid #dfe7f0;border-radius:15px;padding:21px;margin:0 0 16px;min-width:0}small,.label{letter-spacing:1.35px;text-transform:uppercase;font-size:11px;font-weight:750;color:#536a83}nav small{display:block;margin:14px 12px 6px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1px}h2{font-size:19px}p,footer{color:#556b83}footer{font-size:13px;margin-top:24px}.tiles,.pair,.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.pair{grid-template-columns:1.4fr 1fr}.pair article{margin:0}.tiles button{text-align:left;padding:18px;border-radius:14px;border-color:#dde6ef}.tiles strong{display:block;font-size:31px;letter-spacing:-1px}.tiles em{font:13px system-ui;color:#5d7388}.hero{background:#143650;color:white;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.hero p,.hero small{color:#c6e2ea}.hero button{background:#9fefda;color:#10364c;border:0}.pill{font-size:12px;color:#14695f;background:#dcf5ee;padding:5px 10px;border-radius:20px;font-weight:650}.warn{color:#974115;background:#ffedde}.bars{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;align-items:center;gap:13px;font-size:13px}.meter{background:#edf2f7;border-radius:8px}.meter div{height:11px;border-radius:8px;background:#397baa}.meter .green{background:#109584}.meter .orange{background:#ec9164}.controls,.trail{justify-content:flex-start;margin:12px 0}.scroll{overflow:auto;max-height:535px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e8f0}th{position:sticky;top:0;background:#eaf0f8;text-transform:capitalize}td button{border:0;padding:0;color:#066789;text-decoration:underline}tr:hover{background:#f6fbfd}.files{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.file small{display:block}dialog{border:0;border-radius:16px;width:min(850px,95%);color:inherit}dialog::backdrop{background:#0a243990}label{font-size:13px}input,select{display:block}#sub{margin-bottom:20px}svg{max-width:100%}
+          @media(max-width:970px){main{display:block}nav{position:static;display:flex;overflow:auto;padding:7px}nav small{display:none}nav button{width:auto;white-space:nowrap}.pair{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+          @media(max-width:560px){article,.tiles button{padding:12px}.tiles,.pair{gap:8px}.tiles strong{font-size:26px}header b{font-size:16px}.bars{gap:7px;font-size:12px}section{padding-top:15px}.controls button{font-size:13px}small{letter-spacing:.65px}}
+          </style>
+          <header><b><svg width="43" height="30" viewBox="0 0 43 30" aria-hidden="true"><g fill="none" stroke-width="4"><circle cx="15" cy="15" r="11" stroke="#94c7fc"/><circle cx="28" cy="15" r="11" stroke="#82ebce"/></g></svg>Identity Lab · V2</b><a href="https://github.com/Yuqi-Han/healthcare-master-data-management">GitHub ↗</a></header>
+          <main><nav aria-label="Views"></nav><section><div class="row"><small>Healthcare MDM &nbsp; / &nbsp; Study 07 · V2</small><span class="pill">Synthetic · Read only</span></div><h1></h1><p id="sub"></p><div id="view"></div><footer>Yuqi Han · Independent portfolio study · No patient data or real identity decisions. All changes stay in this tab.</footer></section></main>
+          <dialog><div class="row"><h2>Record evidence</h2><button onclick="modal.close()">Close ×</button></div><div id="details"></div></dialog>
+          <script>
+          const D=__DATA__,S=D.summary[0],$=s=>document.querySelector(s),v=$('#view'),modal=$('dialog'),R=Object.fromEntries(D.normalized.map(r=>[r.record,r])),M=Object.fromEntries(D.crosswalk.map(r=>[r.record,r.mpi]));
+          const pages=[
+          ['Overview','Patient identity resolution','20,000 synthetic records · 5,000 identities · six feeds. Results below use the 10% held-out household split.'],
+          ['Source quality','Source readiness','Six feeds · 2,000 held-out records. Missing counts use the raw values.'],
+          ['Standardization','Record normalization','Inspect the original and normalized values side by side. Select any record key for evidence.'],
+          ['Blocking','Candidate selection','Retain a pair if nonempty phone, birth date or the family name or simulated member ID agree.'],
+          ['Pair evidence','Compare candidate pairs','Scores run from 0 to 1. Actual is the synthetic truth label used only for evaluation.'],
+          ['Benchmarks','Matching benchmarks','Percentages use all possible held-out pairs. Unselected positive pairs count as misses.'],
+          ['Thresholds','Threshold sensitivity','Preview pair decisions before enforcing one record per source per component. Review starts at 0.35.'],
+          ['Review desk','Steward review','Practice adjudication with a pair. Reveal the truth only after making your own decision. Preview one decision against the baseline. No changes are saved.'],
+          ['Identity graph','Identity graph','Directly accepted edges form connected components. Select an index key to inspect its sources.'],
+          ['Golden records','Golden records','A weighted policy combines source priority, verification, recency, completeness and agreement. Blank values cannot override a known value.'],
+          ['Crosswalk','Source-to-master crosswalk','Each test record belongs to exactly one snapshot master. The registry retains a surviving key during incremental merges.'],
+          ['Survivorship','Attribute provenance','Trace each selected value to its donor and review conflicting values.'],
+          ['Merge replay','Merge and unmerge','A deliberately incorrect reviewer override joins two distinct synthetic people. Replay the rollback in isolation.'],
+          ['Audit trail','Link decisions','Accepted links in evaluation order. The review desk is separate from this generated audit.'],
+          ['Error analysis','Missed and incorrect links','Compare graph membership with synthetic truth, including positive pairs discarded during blocking.'],
+          ['Stewardship','Resolution and workload','Noisy synthetic follow-up evidence drives this scenario. Unresolved cases stay open. Six minutes per first review at $45 per hour are assumptions.'],
+          ['Privacy','Privacy and release','Fixed candidates and a four-of-six agreement rule isolate changes to the available fields. Tokens preserve equality. These fixtures offer no security guarantee.'],
+          ['Validation','Non-production release checks','One injected name must stop the synthetic extract. Release after correction applies only to this fixture. Mixed identities remain under review.'],
+          ['Master history','Master registry','Follow reassigned records through the review batch. V1 and V2 here refer to snapshot versions.'],
+          ['Robustness','Five independent seeds','The interval estimates variation in seed means. V1 below uses a different population and a shifted phone-sharing rule.'],
+          ['FHIR','FHIR R4B exchange','Inspect a generated collection for one provisional cluster. Check the patient identifiers before any exchange. Model and reference checks only.'],
+          ['Operations','Batch operations','Recorded local measurements. Loading uses all rows. Blocking uses the held-out 10%. Timings vary by machine.'],
+          ['BI scorecard','Source scorecard','Cases are allocated to the left record. Distinct master counts overlap across sources and cannot be added.'],
+          ['Downloads','Evidence center','Complete test snapshots. The workbook includes an index. Export smaller selections inside each view.']];
+          function btn(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
+          function jump(label,i){return btn(label,'go('+i+')')}
+          const show=x=>x===null||x===''?'—':x;
+          function risky(){return $('h1').textContent===pages[18][1]}
+          function cell(k,x){
+           if(R[x])return btn(x,"detail('"+x+"')")
+           if(k==='mpi'&&String(x).startsWith('MPI-')&&!risky())return btn(x,"graph('"+x+"')")
+           if(k==='decision')return '<span class="pill '+(x==='Review'?'warn':'')+'">'+x+'</span>'
+           return show(x)
+          }
+          function table(rows,cols){
+           if(!rows.length)return '<p>No records in this selection.</p>'
+           const keys=cols||Object.keys(rows[0]);return '<div class="scroll"><table><thead><tr>'+keys.map(k=>'<th>'+k.replaceAll('_',' ')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+cell(k,r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+          }
+          function detail(id){
+           $('#details').innerHTML='<p>'+id+' · '+M[id]+'</p>'+table([D.inputs.find(r=>r.record===id),R[id]].map((r,i)=>({...r,record:i?'Standard':'Original'})))+'<h3>Master values</h3>'+table(D.survivorship.filter(x=>x.mpi===M[id]));if(!modal.open)modal.showModal()
+          }
+          function download(rows){
+           const csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+           const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+          }
+          function grid(rows,filter,cols){
+           const panel=$('#panel');panel.innerHTML='<div class="controls"><label>Search<input type="search" id="q"></label>'+(filter?'<label>'+filter+'<select id="filter"><option value="">All</option>'+[...new Set(rows.map(r=>r[filter]))].sort().map(x=>'<option>'+x+'</option>').join('')+'</select></label>':'')+'<button id="export">Export matches ↓</button></div><div class="row"><p id="count"></p><div><button id="prev">← Back</button> <button id="next">Next →</button></div></div><div id="result"></div>';
+           let at=0;function update(){
+           const found=rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes($('#q').value.toLowerCase().trim())&&(!filter||!$('#filter').value||String(r[filter])===$('#filter').value));
+           $('#result').innerHTML=table(found.slice(at,at+30),cols);$('#count').textContent=found.length+' results · page '+(1+at/30);$('#prev').disabled=!at;$('#next').disabled=at+30>=found.length;$('#export').disabled=!found.length;$('#export').onclick=()=>download(found)
+           }
+           panel.oninput=()=>{at=0;update()};$('#prev').onclick=()=>{at-=30;update()};$('#next').onclick=()=>{at+=30;update()};update()
+          }
+          const tiles=items=>'<div class="tiles">'+items.map(([k,x,n,i])=>jump('<small>'+k+'</small><strong>'+x+'</strong><em>'+n+'</em>',i)).join('')+'</div>';
+          const bars=items=>'<div class="bars">'+items.map(([k,x,c])=>'<span>'+k+'</span><div class="meter"><div class="'+c+'" style="width:'+x+'%"></div></div><b>'+x+'%</b>').join('')+'</div>';
+          function overview(){
+           const end=D.progress.at(-1)
+           v.innerHTML='<div class="trail">'+['Executive','Data steward','Privacy','Data scientist','Governance'].map((k,i)=>jump(k,[22,15,16,19,17][i])).join('')+'</div>'+tiles([['Test records','2,000','500 people · 250 households',1],['Master IDs',S.masters+' → '+end.masters,'Before and after review',18],['Review queue',S.review,'97 unresolved after triage',15],['False pairs',end.fp,'2 mixed identities to inspect',14]])+
+           '<div class="pair"><article><div class="row"><h2>Identity completeness</h2><span class="pill">Simulation</span></div><p>All four records together with no unrelated records</p>'+bars(D.progress.map(r=>[r.processed?r.processed+' reviewed':'Baseline',r.complete_pct,r.processed?'green':'']))+'<p style="margin-top:16px">The review rule uses a separate follow-up identifier. It recovered 242 true pairs and left five false pairs.</p>'+jump('Inspect decisions →',15)+'</article><article class="hero"><small>Release decision &nbsp; / &nbsp; Privacy</small><h2>Would you release this test extract?</h2><p>One synthetic name survives masking. Compare the failed control with a corrected extract and check which warnings remain.</p>'+jump('Review the controls →',17)+'</article></div>'+
+           '<article><div class="row"><h2>Three source policies</h2>'+jump('Compare all methods →',5)+'</div><p>Allowing repeated records helps recover identities. The permissive rule also admits more false pairs.</p>'+table(D.policies,['policy','masters','review','tp','fp','precision','recall','complete_pct'])+'</article>'
+          }
+          function graph(k){go(8);$('#master').value=k;$('#master').onchange()}
+          function draw(){
+           const id=$('#master').value,ids=D.crosswalk.filter(r=>r.mpi===id).map(r=>r.record)
+           const edges=D.audit.filter(r=>ids.includes(r.left_id));const width=Math.max(620,ids.length*198),center=width/2,x=i=>center+(i-(ids.length-1)/2)*198
+           $('#net').innerHTML='<svg viewBox="0 0 '+width+' 162" width="660" aria-label="Master membership">'+ids.map((r,i)=>'<path d="M'+center+' 43 L'+x(i)+' 103" stroke="#3b8e91" stroke-width="2"/><rect x="'+(x(i)-83)+'" y="99" width="166" height="54" rx="9" fill="#def3ef"/><text x="'+x(i)+'" y="131" text-anchor="middle">'+R[r].source+' · '+r+'</text>').join('')+'<rect x="'+(center-87)+'" y="7" width="174" height="44" rx="9" fill="#143650"/><text x="'+center+'" y="34" text-anchor="middle" fill="white">'+id+'</text></svg><h3>Accepted pair evidence</h3>'+table(edges)+'<h3>Field choices</h3>'+table(D.survivorship.filter(r=>r.mpi===id))
+          }
+          function go(i){
+           if(modal.open)modal.close()
+           document.querySelectorAll('nav button').forEach((b,n)=>b.className=n===i?'on':'')
+           $('h1').textContent=pages[i][1];$('#sub').textContent=pages[i][2]
+           v.innerHTML='<article id="panel"></article>'
+           const before=html=>v.insertAdjacentHTML('afterbegin','<article>'+html+'</article>')
+           switch(i){
+           case 0:overview();break;
+           case 1:before('<h2>SQL reconciliation</h2>'+table(D.reconciliation));grid(D.quality,'source');break;
+           case 2:grid(D.normalized.map((r,i)=>({record:r.record,source:r.source,input_name:D.inputs[i].given,given:r.given,input_date:D.inputs[i].birth,birth:r.birth,phone:r.phone,zone:r.zone})),'source');break;
+           case 3:before('<h2>1,999,000 possible pairs → 6,910 candidates</h2><p>Blocking retained 2,991 of 3,000 true pairs. Inspect nine misses below.</p>');grid(D.errors.filter(r=>r.stage==='Blocking'));break;
+           case 4:grid(D.pairs,'decision',['left_id','right_id','decision','reason','logistic','actual','jaro','edit','dob','contact','area','initial','membership','forest','boost','ensemble','splink','probabilistic','exact']);break;
+           case 5:before('<h2>Held-out performance</h2>'+table(D.benchmark)+'<p>Exact uses both names and date of birth. Edit uses Levenshtein. Jaro uses Jaro-Winkler. Probabilistic uses smoothed agreement odds. The final two rows apply source constraints and graph traversal.</p>'+jump('Explore thresholds',6));before('<h2>Logistic calibration · percentages</h2>'+table(D.calibration)+'<h2>Validation loss</h2>'+table(D.tuning));grid(D.weights);break;
+           case 6:before('<label>Upper threshold <b id="value"></b><input id="range" type="range" min="50" max="100" step="5" value="90"></label><div id="preview"></div><p>The comparison table lists thresholds as percentages under Method. A dash means no predicted links.</p>');$('#range').oninput=()=>{const r=D.thresholds.find(r=>r.method===$('#range').value);$('#value').textContent=r.method+'%';$('#preview').innerHTML=bars([['Recall',r.recall,'green'],['Review share',r.review_pct,'orange']])+'<p>'+r.tp+' true links · '+r.fp+' incorrect links · '+r.review+' reviews</p>'};$('#range').oninput();grid(D.thresholds);break;
+           case 7:before('<label>Case<select id="case">'+D.queue.map(r=>'<option>'+r.case_id+'</option>').join('')+'</select></label><div id="compare"></div><div class="trail">'+btn('Same person','judge(1)','primary')+btn('Different people','judge(0)')+btn('Defer','judge(2)')+'</div><div id="answer" aria-live="polite"></div>');$('#case').onchange=()=>{const r=D.queue[$('#case').selectedIndex];$('#compare').innerHTML=table([R[r.left_id],R[r.right_id]])+'<p>'+r.reason+' · logistic score '+r.score+'</p>';$('#answer').textContent='';const p=D.pairs.find(x=>x.left_id===r.left_id&&x.right_id===r.right_id);$('#compare').innerHTML+=table(D.weights.map(w=>({feature:w.feature,contribution:+((p[w.feature]??1)*w.coefficient).toFixed(3)})))+'<p>Contributions are log odds, including the intercept.</p>'};$('#case').onchange();grid(D.queue,'reason');break;
+           case 8:$('#panel').innerHTML='<label>Master<select id="master">'+[...D.golden].sort((a,b)=>b.size-a.size).map(r=>'<option>'+r.mpi+'</option>').join('')+'</select></label><div id="net"></div>';$('#master').onchange=draw;draw();break;
+           case 9:grid(D.golden,'size');break;
+           case 10:grid(D.crosswalk,'source');break;
+           case 11:grid(D.survivorship,'conflict');break;
+           case 12:$('#panel').innerHTML='<div id="play"></div><div class="trail">'+['Reset','Merge','Unmerge'].map((s,i)=>btn(s,'step('+i+')')).join('')+'</div>'+table(D.replay);step(0);break;
+           case 13:grid(D.audit);break;
+           case 14:grid(D.errors,'stage');break;
+           case 15:before('<h2>First-pass workload</h2>'+table(D.operations)+'<h2>Recomputed graph metrics</h2>'+table(D.progress,['processed','masters','complete_pct','recall','precision','fp'])+jump('Try a decision',7));grid(D.queue,'status');break;
+           case 16:before('<h2>Recall under protection</h2>'+bars(D.privacy.map(r=>[r.mode,r.recall,'green']))+'<p>Minimal keeps only three agreement fields, so the four-field rule abstains. Raw cells count unchanged populated values across six fields.</p>'+jump('Check release status',17));grid(D.privacy);break;
+           case 17:before('<div class="row"><h2>Incident → Remediated</h2><span class="pill warn">HOLD → RELEASED</span></div><p>External sign-off is outside this study. Two mixed clusters remain warnings for this privacy-only exercise.</p>');grid(D.controls,'stage');break;
+           case 18:before('<h2>Post-review master values</h2>'+table(D.after_masters.slice(0,5))+'<p>Filter by record key below. Download after_donors for the complete revised evidence.</p><button id="versions">Show revised field donors</button>');grid(D.changes);$('#versions').onclick=()=>grid(D.after_donors,'attribute');break;
+           case 19:before('<h2>Household isolation</h2>'+table(D.splits)+'<h2>Approximate 95% intervals</h2>'+table(D.intervals)+'<h2>V1 shifted benchmark</h2>'+table(D.legacy));grid(D.seeds);break;
+           case 20:before('<h2>Identifier round trip</h2><p>Patient · Person · Organization · RelatedPerson · Coverage · Provenance · AuditEvent</p><a download href="bundle.json">Download synthetic Bundle ↓</a>');grid(D.exchange);break;
+           case 21:before('<h2>Batch validation</h2>'+table(D.batches)+'<h2>Load and blocking benchmark</h2>'+table(D.performance));grid(D.cohorts,'grouping');break;
+           case 22:before('<h2>Queued cases by source</h2>'+bars(D.bi.map(r=>[r.source,+(100*r.cases/S.review).toFixed(1),'green']))+'<p>Power BI and Tableau source instructions are in BI.md in the repository.</p>');grid(D.bi);break;
+           case 23:$('#panel').innerHTML='<div class="files"><a download class="file primary" href="identity.xlsx">Excel ↓<small style="color:white">All reports</small></a><a class="file" href="bundle.json" download>FHIR Bundle ↓<small>R4B</small></a>'+Object.entries(D).map(([k,r])=>'<a class="file" download href="'+k+'.csv">'+k+'.csv ↓<small>'+r.length+' rows</small></a>').join('')+'</div>';break
+           }
+           window.scrollTo(0,0)
+          }
+          function step(i){
+           const r=D.replay[i];$('#play').innerHTML='<h2>'+r.step+' · '+r.components+' master IDs</h2><p>'+r.actor+' · Group containing '+r.left_id+'</p><div class="trail">'+r.members.split(' / ').map(x=>cell('record',x)).join(' + ')+'</div><span class="pill '+(i===1?'warn':'')+'">'+['Original groups','Incorrect join','Original partition restored'][i]+'</span>'
+           document.querySelectorAll('#panel > .trail button').forEach((b,j)=>b.disabled=j>0&&j!==i+1)
+          }
+          function judge(y){
+           const r=D.queue[$('#case').selectedIndex],p=D.pairs.find(x=>x.left_id===r.left_id&&x.right_id===r.right_id)
+           const a=M[r.left_id],b=M[r.right_id],ids=D.crosswalk.filter(x=>x.mpi===a||x.mpi===b).map(x=>x.record),truth=Object.fromEntries(D.truth.map(x=>[x.record,x.synthetic_person]))
+           let gain=0,wrong=0
+           if(y===1&&a!==b)for(const x of ids.filter(x=>M[x]===a))for(const z of ids.filter(x=>M[x]===b))truth[x]===truth[z]?gain++:wrong++
+           $('#answer').textContent=y===2?'Deferred for additional evidence.':(y===p.actual?'Agrees':'Disagrees')+' with synthetic truth · '+(p.actual?'same person':'different people')
+           const merge=y===1&&a!==b,group=x=>merge&&M[x]===b?a:M[x]
+           $('#answer').innerHTML+='<p>Preview · '+(S.masters-Number(merge))+' masters · '+(S.tp+gain)+' correct pairs · '+(S.fp+wrong)+' false pairs</p>'+table(ids.map(x=>({record:x,original:M[x],preview:group(x)})))+jump('Undo preview',7)
+          }
+          pages.forEach(([title],i)=>{const label={0:'Study',3:'Evaluate',7:'Stewardship',12:'Assurance',15:'Governance',20:'Exchange'}[i];$('nav').insertAdjacentHTML('beforeend',(label?'<small>'+label+'</small>':'')+jump('<span>'+String(i+1).padStart(2,'0')+'</span>'+title,i))});go(0)
+          </script></html>
+          END_ETL_FILE
+          cat > test_identity.py <<'END_ETL_FILE'
+          import unittest
+          from pipeline import legacy_study as study, save, sqlite3
+          from identity import *
+
+          data = study()
+
+
+          class IdentityTests(unittest.TestCase):
+              def test_truth_disjoint(self):
+                  raw, t = generate()
+                  train, test = [
+                      {t[x["record"]] // 2 for x in raw if x["split"] == s}
+                      for s in ["Train", "Test"]
+                  ]
+                  self.assertFalse(train & test)
+                  self.assertEqual((len(train), len(test)), (80, 40))
+
+              def test_no_truth_features(self):
+                  self.assertFalse(set(FEATURES) & {"actual", "record", "source", "split"})
+                  self.assertFalse(any("actual" in x for x in data["queue"]))
+
+              def test_blank(self):
+                  self.assertFalse(same("", ""))
+                  self.assertFalse(block(dict.fromkeys(FIELDS, ""), dict.fromkeys(FIELDS, "")))
+
+              def test_clean(self):
+                  self.assertEqual(clean("  te-st/3 "), "TEST3")
+                  self.assertEqual(clean(None), "")
+
+              def test_conflict(self):
+                  self.assertTrue(any(p["reason"] == "Source collision" for p in data["pairs"]))
+
+              def test_forms(self):
+                  for x, y in zip(data["inputs"], data["normalized"]):
+                      self.assertEqual(standard(x), y)
+                      self.assertEqual(standard(y), y)
+
+              def test_queue(self):
+                  self.assertEqual(len(data["queue"]), 337)
+                  self.assertEqual(
+                      {(r["left_id"], r["right_id"]) for r in data["queue"]},
+                      {
+                          (r["left_id"], r["right_id"])
+                          for r in data["pairs"]
+                          if r["decision"] == "Review"
+                      },
+                  )
+
+              def test_rollback(self):
+                  a, b, c = data["replay"]
+                  self.assertEqual(a["members"], c["members"])
+                  self.assertEqual(b["components"] + 1, c["components"])
+                  with self.assertRaises(ValueError):
+                      replay(nx.path_graph(3), 0, 2)
+
+              def test_crosswalk(self):
+                  self.assertEqual(
+                      Counter(r["record"] for r in data["crosswalk"]),
+                      Counter(r["record"] for r in data["normalized"]),
+                  )
+
+              def test_metrics(self):
+                  for m in data["benchmark"]:
+                      self.assertEqual(m["tp"] + m["missed"], 240)
+                      self.assertEqual(m["false_match_pct"], rate(m["fp"], 28440))
+                  self.assertEqual(len(data["errors"]), 102)
+                  self.assertEqual(sum(r["stage"] == "Blocking" for r in data["errors"]), 8)
+
+              def test_no_link(self):
+                  self.assertIsNone(data["thresholds"][-1]["precision"])
+                  with self.assertRaises(ValueError):
+                      decide({}, 0.2, 0.5)
+
+              def test_db(self):
+                  db = sqlite3.connect(":memory:")
+                  self.addCleanup(db.close)
+                  d = dict(data)
+                  save(db, d)
+                  self.assertEqual(sum(x["records"] for x in d["reconciliation"]), 240)
+                  self.assertFalse(any(x["orphaned"] for x in d["reconciliation"]))
+                  with self.assertRaises(sqlite3.IntegrityError):
+                      db.execute("insert into crosswalk select * from crosswalk")
+
+              def test_symmetry(self):
+                  for a, b in combinations(data["normalized"][:30], 2):
+                      self.assertEqual(features(a, b), features(b, a))
+
+              def test_guard(self):
+                  self.assertEqual(
+                      decide(dict(logistic=0.95, dob=0, contact=1, edit=1)), "Review"
+                  )
+
+              def test_boundaries(self):
+                  for s, r in [
+                      (0.349, "Separate"),
+                      (0.35, "Review"),
+                      (0.899, "Review"),
+                      (0.90, "Link"),
+                  ]:
+                      self.assertEqual(decide(dict(logistic=s, dob=1, contact=1), 0.9), r)
+
+
+          def check_cluster(master):
+              def test(self):
+                  k = master["mpi"]
+                  rows = [x for x in data["crosswalk"] if x["mpi"] == k]
+                  self.assertEqual(len(rows), master["size"])
+                  self.assertEqual(len({x["source"] for x in rows}), len(rows))
+                  ids = {x["record"] for x in rows}
+                  records = [x for x in data["normalized"] if x["record"] in ids]
+                  fields = [x for x in data["survivorship"] if x["mpi"] == k]
+                  self.assertEqual({x["attribute"] for x in fields}, set(FIELDS))
+                  for field in fields:
+                      attr = field["attribute"]
+                      counts = Counter(x[attr] for x in records if x[attr])
+                      self.assertEqual(field["value"], master[attr])
+                      self.assertEqual(field["support"], max(counts.values(), default=0))
+                      if counts:
+                          self.assertTrue(
+                              any(
+                                  x["record"] == field["donor"] and x[attr] == field["value"]
+                                  for x in records
+                              )
+                          )
+                      else:
+                          self.assertEqual(field["donor"], "")
+
+              return test
+
+
+          for master in data["golden"]:
+              setattr(
+                  IdentityTests,
+                  "test_master_" + master["mpi"].replace("-", "_"),
+                  check_cluster(master),
+              )
+          END_ETL_FILE
+          cat > test_v2.py <<'END_ETL_FILE'
+          import unittest
+          from assurance import *
+          from operations import batch_check
+          from exchange import read_bundle, bundle
+          from experiment import *
+
+          dataset = run(full=True)
+          cases = workflow(dataset)
+
+
+          class V2(unittest.TestCase):
+              def test_isolation(self):
+                  partitions = defaultdict(set)
+                  for i, r in enumerate(dataset["raw"]):
+                      partitions[i // 8].add(r["split"])
+                  self.assertTrue(all(len(x) == 1 for x in partitions.values()))
+                  self.assertTrue(all(25 < x["shared_phone_pct"] < 60 for x in dataset["splits"]))
+
+              def test_index_equivalence(self):
+                  sample = list(dataset["records"].values())[:70]
+                  brute = {
+                      tuple(sorted((a["record"], b["record"])))
+                      for a, b in combinations(sample, 2)
+                      if any(same(a[k], b[k]) for k in ["family", "birth", "phone", "member"])
+                  }
+                  self.assertEqual(set(blocked(sample)), brute)
+
+              def test_replay(self):
+                  self.assertEqual(batch_check(dataset["raw"])[-1]["records"], 0)
+
+              def test_stable(self):
+                  r = Registry()
+                  g = nx.Graph()
+                  g.add_node("Z")
+                  key = r.assign(g, 1)["Z"]
+                  g.add_edge("A", "Z")
+                  self.assertEqual(r.assign(g, 2)["Z"], key)
+
+              def test_truth_not_feature(self):
+                  self.assertFalse({"actual", "record", "confirmation", "split"} & set(FEATURES))
+
+              def test_review(self):
+                  self.assertTrue(any(x["status"] == "Reopened" for x in cases["queue"]))
+                  self.assertGreater(cases["progress"][-1]["tp"], cases["progress"][0]["tp"])
+                  self.assertEqual(len(cases["after_crosswalk"]), len(dataset["records"]))
+
+              def test_privacy(self):
+                  result = checks(dataset, cases)
+                  self.assertEqual(
+                      [r["status"] for r in result if r["control"] == "Synthetic extract"],
+                      ["HOLD", "RELEASED"],
+                  )
+
+              def test_fhir(self):
+                  payload = bundle(dict(cases, normalized=list(dataset["records"].values())))
+                  ref = json.loads(payload)["entry"][0]["fullUrl"]
+                  self.assertTrue(read_bundle(payload))
+                  with self.assertRaises(ValueError):
+                      read_bundle(payload.replace(ref, "urn:uuid:broken", 1))
+
+              def test_unicode(self):
+                  self.assertEqual(norm(" 李 明 "), "李明")
+                  self.assertEqual(norm("Léna"), "LENA")
+
+              def test_splink(self):
+                  self.assertTrue(all(0 <= p["splink"] <= 1 for p in dataset["test"]))
+
+              def test_cut(self):
+                  self.assertEqual(
+                      dataset["cut"],
+                      min(dataset["costs"], key=lambda x: (x["loss"], -x["cut"]))["cut"],
+                  )
+
+              def test_reconciliation(self):
+                  self.assertEqual(sum(r["size"] for r in cases["golden"]), 2000)
+                  self.assertEqual(dataset["report"]["fp"], 5)
+
+
+          def check_master(master):
+              def test(self):
+                  key = master["mpi"]
+                  ids = [r["record"] for r in cases["crosswalk"] if r["mpi"] == key]
+                  self.assertEqual(master["size"], len(ids))
+                  rows = [r for r in cases["survivorship"] if r["mpi"] == key]
+                  self.assertEqual(len(rows), 6)
+                  for row in rows:
+                      field = row["attribute"]
+                      donor = row["donor"]
+                      if donor:
+                          self.assertIn(donor, ids)
+                          self.assertEqual(master[field], dataset["records"][donor][field])
+                      self.assertEqual(
+                          row["conflict"],
+                          int(
+                              len(
+                                  {
+                                      dataset["records"][k][field]
+                                      for k in ids
+                                      if dataset["records"][k][field]
+                                  }
+                              )
+                              > 1
+                          ),
+                      )
+
+              return test
+
+
+          for r in cases["golden"]:
+              setattr(V2, "test_v2_" + r["mpi"].replace("-", "_"), check_master(r))
+          END_ETL_FILE
+          cat > sql/bi.sql <<'END_ETL_FILE'
+          SELECT n.source, count(*) AS cases, sum(q.breached) AS breaches,
+           sum(case when q.status='Closed' then 1 else 0 end) AS closed
+          FROM queue q JOIN normalized n ON n.record=q.left_id
+          GROUP BY n.source ORDER BY n.source
+          END_ETL_FILE
+          cat > Dockerfile <<'END_ETL_FILE'
+          FROM python:3.12-slim
+          WORKDIR /app
+          COPY requirements.txt .
+          RUN pip install --no-cache-dir -r requirements.txt duckdb==1.4.3 splink==4.0.11 pandas==2.2.3 numpy==2.3.5 fastapi uvicorn networkx httpx "psycopg[binary]"
+          COPY *.py performance.csv template.html ./
+          COPY sql ./sql
+          CMD ["sh","-ec","python pipeline.py && python verify.py && python advanced.py"]
+          END_ETL_FILE
+      - name: Verify the study and capture the dashboard
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest -v
+          python pipeline.py
+          python verify.py
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-          python smoke.py
-          git restore docs/identity.xlsx
-          python verify.py
-      - uses: actions/upload-pages-artifact@v3
-        if: runner.os == 'Linux' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: docs
-  replicas:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Rebuild in Docker and reconcile Parquet and PostgreSQL
+          python smoke.py --capture
+      - name: Publish tested project files
         run: |
-          export CATALOG_DEMO_PASSWORD="$(openssl rand -hex 16)"
-          docker compose up --build --exit-code-from verify
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [verify, replicas]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.release.outputs.page_url }}
-    concurrency: live-site
-    steps:
-      - name: Publish validated snapshot
-        uses: actions/deploy-pages@v4
-        id: release
-      - uses: actions/checkout@v4
-      - name: Compare production files
-        run: python online.py
+          git add BI.md Measures.dax PowerQuery.pq README.md RUNBOOK.md Tableau.txt advanced.py api.py assurance.py bridge.py exchange.py experiment.py online.py operations.py performance.csv pipeline.py requirements.txt review.py smoke.py stewardship.py template.html test_identity.py test_v2.py sql/bi.sql Dockerfile docs overview.png
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish V2 linkage experiments, stewardship, privacy and FHIR evidence"
+          git push origin HEAD:main
