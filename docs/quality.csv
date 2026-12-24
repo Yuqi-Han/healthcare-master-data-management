@@ -1,0 +1,16 @@
+source,attribute,records,missing,standardized
+Enrollment,given,80,0,80
+Enrollment,family,80,0,80
+Enrollment,birth,80,0,80
+Enrollment,phone,80,0,80
+Enrollment,zone,80,0,0
+Clinic,given,80,2,78
+Clinic,family,80,0,80
+Clinic,birth,80,0,80
+Clinic,phone,80,20,60
+Clinic,zone,80,0,0
+Claims,given,80,2,78
+Claims,family,80,0,76
+Claims,birth,80,0,80
+Claims,phone,80,21,59
+Claims,zone,80,0,0

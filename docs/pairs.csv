@@ -1,0 +1,1589 @@
+left_id,right_id,jaro,edit,dob,contact,area,initial,exact,actual,probabilistic,logistic,decision,reason
+R1000,R1026,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1000,R1049,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1000,R1081,0.94364,0.81818,1,1,1,1,0,0,0.99951,0.99743,Review,Source collision
+R1000,R1104,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1000,R1160,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1000,R1193,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1000,R1215,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1000,R1477,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1000,R1522,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1000,R1543,0.97,0.8,1,1,0,1,0,1,0.9999,0.99535,Link,Score and evidence pass
+R1000,R1604,0.98182,0.90909,1,1,0,1,0,0,1.0,0.99684,Review,Source collision
+R1003,R1006,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1003,R1085,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1003,R1101,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1003,R1142,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1003,R1198,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1003,R1296,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1003,R1310,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1003,R1332,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1003,R1355,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1003,R1376,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1003,R1517,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1003,R1537,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1003,R1561,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1003,R1615,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1003,R1669,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1003,R1681,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1003,R1685,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1006,R1085,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1006,R1101,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1006,R1142,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1006,R1198,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1006,R1296,0.92741,0.9,0,0,1,1,0,0,0.02414,0.03641,Separate,Below review floor
+R1006,R1310,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1006,R1332,0.67576,0.45455,0,0,0,0,0,0,2e-05,0.00195,Separate,Below review floor
+R1006,R1355,0.90667,0.7,1,1,0,1,0,1,0.97214,0.9936,Link,Score and evidence pass
+R1006,R1376,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1006,R1517,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1006,R1537,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1006,R1561,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1006,R1615,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1006,R1669,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1006,R1681,0.67576,0.45455,0,0,0,0,0,0,2e-05,0.00195,Separate,Below review floor
+R1006,R1685,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1008,R1061,0.97273,0.81818,1,0,1,1,0,1,0.9844,0.46577,Review,Needs corroboration
+R1008,R1069,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1150,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1008,R1172,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1200,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1221,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1368,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1008,R1412,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1603,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1008,R1679,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1008,R1694,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1011,R1017,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1011,R1022,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1011,R1103,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1011,R1248,0.78333,0.8,0,0,0,0,0,0,2e-05,0.00633,Separate,Below review floor
+R1011,R1262,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1011,R1397,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1011,R1414,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1011,R1473,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1011,R1514,0.7675,0.6,0,1,1,1,0,0,0.89416,0.86054,Review,Needs corroboration
+R1011,R1696,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1012,R1018,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1012,R1127,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1012,R1144,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1012,R1145,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1012,R1169,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1012,R1207,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1012,R1212,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1012,R1232,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1012,R1338,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1012,R1343,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1012,R1365,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1012,R1487,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1012,R1527,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1012,R1546,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1012,R1620,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1012,R1716,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1014,R1046,0.84833,0.8,0,0,1,1,0,0,0.00088,0.02696,Separate,Below review floor
+R1014,R1312,0.96,0.9,0,1,1,1,0,1,0.99999,0.9416,Review,Needs corroboration
+R1014,R1314,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1014,R1364,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1014,R1434,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1014,R1466,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1014,R1550,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1014,R1587,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1014,R1624,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1014,R1641,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1014,R1642,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1016,R1055,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1016,R1234,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1016,R1243,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1016,R1303,0.84833,0.8,0,0,1,1,0,0,0.00088,0.02696,Separate,Below review floor
+R1016,R1405,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1016,R1444,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1016,R1497,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1016,R1532,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1016,R1554,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1016,R1646,0.96,0.9,1,0,1,1,0,1,0.99944,0.54186,Review,Needs corroboration
+R1016,R1709,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1017,R1022,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1017,R1103,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1017,R1248,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1017,R1262,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1017,R1397,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1017,R1414,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1017,R1473,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1017,R1514,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1017,R1696,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1018,R1127,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1144,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1018,R1145,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1018,R1169,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1018,R1207,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1018,R1212,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1232,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1338,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1343,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1018,R1365,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1487,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1018,R1527,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1018,R1546,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1018,R1620,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1018,R1716,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1019,R1056,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1019,R1086,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1019,R1136,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1019,R1195,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1019,R1411,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1019,R1443,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1019,R1494,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1019,R1569,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1019,R1578,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1019,R1651,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1019,R1708,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1022,R1103,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1022,R1248,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1022,R1262,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1022,R1397,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1022,R1414,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1022,R1473,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1022,R1514,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1022,R1696,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1024,R1057,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1024,R1094,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1024,R1185,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1024,R1267,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1024,R1348,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1024,R1358,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1024,R1403,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1024,R1406,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1024,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1024,R1619,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1024,R1674,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1026,R1049,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1026,R1081,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1026,R1104,0.87333,0.7,0,0,1,1,0,0,0.00088,0.01861,Separate,Below review floor
+R1026,R1160,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1026,R1193,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1026,R1215,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1026,R1477,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1026,R1522,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1026,R1543,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1026,R1604,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1033,R1120,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1033,R1126,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1033,R1128,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1033,R1190,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1033,R1201,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1033,R1225,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1033,R1272,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1033,R1381,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1033,R1386,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1033,R1513,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1033,R1644,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1036,R1073,0.59091,0.54545,1,0,1,0,0,1,0.17408,0.13278,Separate,Below review floor
+R1036,R1084,0.86667,0.6,0,0,1,0,0,0,0.00088,0.00484,Separate,Below review floor
+R1036,R1088,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1036,R1346,0.86667,0.6,0,0,1,0,0,0,0.00088,0.00484,Separate,Below review floor
+R1036,R1354,0.86667,0.6,0,0,1,0,0,0,0.00088,0.00484,Separate,Below review floor
+R1036,R1390,0.71111,0.5,0,0,0,0,0,0,2e-05,0.00225,Separate,Below review floor
+R1036,R1394,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1036,R1568,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1036,R1579,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1036,R1702,0.59091,0.54545,1,0,1,0,0,1,0.17408,0.13278,Separate,Below review floor
+R1036,R1710,0.71111,0.5,0,0,0,0,0,0,2e-05,0.00225,Separate,Below review floor
+R1044,R1067,0.96,0.9,0,1,1,1,0,1,0.99999,0.9416,Review,Needs corroboration
+R1044,R1102,0.68355,0.54545,0,0,0,0,0,0,2e-05,0.0027,Separate,Below review floor
+R1044,R1173,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1044,R1301,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1044,R1319,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1044,R1396,0.75556,0.6,0,0,0,0,0,0,2e-05,0.00313,Separate,Below review floor
+R1044,R1422,0.68355,0.54545,0,0,0,0,0,0,2e-05,0.0027,Separate,Below review floor
+R1044,R1506,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1044,R1536,0.90667,0.7,0,1,1,1,0,1,0.89416,0.88998,Review,Needs corroboration
+R1044,R1560,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1044,R1634,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1044,R1689,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1044,R1699,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1044,R1703,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1044,R1704,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1044,R1705,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1046,R1312,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1046,R1314,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1046,R1364,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1046,R1434,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1046,R1466,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1046,R1550,0.96,0.9,1,0,1,1,0,1,0.99944,0.54186,Review,Needs corroboration
+R1046,R1587,0.96,0.9,1,0,1,1,0,1,0.99944,0.54186,Review,Needs corroboration
+R1046,R1624,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1046,R1641,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1046,R1642,0.84833,0.8,0,0,1,1,0,0,0.00088,0.02696,Separate,Below review floor
+R1049,R1081,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1049,R1104,0.87333,0.7,0,0,1,1,0,0,0.00088,0.01861,Separate,Below review floor
+R1049,R1160,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1049,R1193,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1049,R1215,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1049,R1477,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1049,R1522,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1049,R1543,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1049,R1604,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1054,R1220,0.84833,0.8,0,1,0,1,0,0,0.12721,0.87874,Review,Needs corroboration
+R1054,R1251,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1054,R1294,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1054,R1333,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1054,R1359,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1054,R1531,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1054,R1547,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1054,R1558,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1054,R1563,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1054,R1654,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1054,R1698,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1055,R1234,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1055,R1243,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1055,R1303,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1055,R1405,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1055,R1444,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1055,R1497,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1055,R1532,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1055,R1554,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1055,R1646,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1055,R1709,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1056,R1086,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1056,R1136,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1056,R1195,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1056,R1411,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1056,R1443,0.96364,0.90909,1,0,1,1,0,1,0.99944,0.54943,Review,Needs corroboration
+R1056,R1494,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1056,R1569,0.88212,0.63636,1,1,1,1,0,0,0.99951,0.99523,Review,Source collision
+R1056,R1578,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1056,R1651,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1056,R1708,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1057,R1094,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1057,R1185,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1057,R1267,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1057,R1348,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1057,R1358,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1057,R1403,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1057,R1406,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1057,R1595,0.50505,0.54545,0,1,1,0,0,0,0.89416,0.68835,Review,Needs corroboration
+R1057,R1619,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1057,R1674,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1058,R1070,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1058,R1099,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1058,R1152,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1058,R1158,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1058,R1171,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1058,R1175,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1058,R1178,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1058,R1259,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1058,R1286,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1058,R1317,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1058,R1363,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1058,R1391,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1058,R1441,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1058,R1612,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1058,R1617,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1058,R1649,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1058,R1717,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1061,R1069,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1150,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1061,R1172,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1200,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1221,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1368,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1061,R1412,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1603,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1061,R1679,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1061,R1694,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1067,R1102,0.68355,0.54545,0,0,0,0,0,0,2e-05,0.0027,Separate,Below review floor
+R1067,R1173,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1067,R1301,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1067,R1319,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1067,R1396,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1067,R1422,0.68355,0.54545,0,0,0,0,0,0,2e-05,0.0027,Separate,Below review floor
+R1067,R1506,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1067,R1536,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1067,R1560,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1067,R1634,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1067,R1689,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1067,R1699,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1067,R1703,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1067,R1704,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1067,R1705,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1069,R1150,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1069,R1172,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1069,R1200,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1069,R1221,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1069,R1368,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1069,R1412,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1069,R1603,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1069,R1679,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1069,R1694,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1070,R1099,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1070,R1152,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1070,R1158,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1070,R1171,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1070,R1175,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1070,R1178,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1070,R1259,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1070,R1286,1.0,1.0,0,0,1,1,0,1,0.88105,0.04921,Separate,Below review floor
+R1070,R1317,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1070,R1363,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1070,R1391,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1070,R1441,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1070,R1612,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1070,R1617,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1070,R1649,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1070,R1717,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1073,R1084,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1073,R1088,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1073,R1346,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1073,R1354,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1073,R1390,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1073,R1394,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1073,R1568,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1073,R1579,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1073,R1702,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1073,R1710,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1079,R1093,0.87556,0.9,0,1,0,1,0,0,0.80372,0.91093,Review,Needs corroboration
+R1079,R1112,0.80667,0.7,0,1,0,1,0,0,0.12721,0.83829,Review,Needs corroboration
+R1079,R1122,0.87556,0.9,0,1,0,1,0,0,0.80372,0.91093,Review,Needs corroboration
+R1079,R1213,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1079,R1226,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1079,R1237,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1079,R1305,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1079,R1335,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1079,R1383,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1079,R1421,0.97,0.8,0,0,1,1,0,1,0.20865,0.02493,Separate,Below review floor
+R1079,R1552,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1081,R1104,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1081,R1160,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1081,R1193,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1081,R1215,0.96364,0.90909,1,1,1,1,0,1,1.0,0.99812,Link,Score and evidence pass
+R1081,R1477,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1081,R1522,0.94364,0.81818,1,1,1,1,0,0,0.99951,0.99743,Review,Source collision
+R1081,R1543,0.88212,0.63636,1,1,0,1,0,0,0.97214,0.99208,Review,Source collision
+R1081,R1604,0.96364,0.90909,1,1,0,1,0,1,1.0,0.99687,Link,Score and evidence pass
+R1084,R1088,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1084,R1346,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1084,R1354,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1084,R1390,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1084,R1394,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1084,R1568,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1084,R1579,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1084,R1702,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1084,R1710,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1085,R1101,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1085,R1142,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1085,R1198,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1085,R1296,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1085,R1310,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1085,R1332,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1085,R1355,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1085,R1376,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1085,R1517,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1085,R1537,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1085,R1561,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1085,R1615,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1085,R1669,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1085,R1681,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1085,R1685,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1086,R1136,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1086,R1195,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1086,R1411,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1086,R1443,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1086,R1494,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1086,R1569,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1086,R1578,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1086,R1651,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1086,R1708,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1088,R1346,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1088,R1354,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1088,R1390,0.7675,0.6,0,1,1,1,0,0,0.89416,0.86054,Review,Needs corroboration
+R1088,R1394,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1088,R1568,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1088,R1579,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1088,R1702,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1088,R1710,0.90667,0.7,1,1,1,1,0,1,0.99951,0.99615,Link,Score and evidence pass
+R1093,R1112,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1093,R1122,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1093,R1213,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1093,R1226,0.87556,0.9,0,1,1,1,0,0,0.9958,0.94459,Review,Needs corroboration
+R1093,R1237,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1093,R1305,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1093,R1335,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1093,R1383,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1093,R1421,0.80667,0.7,0,0,0,1,0,0,2e-05,0.01175,Separate,Below review floor
+R1093,R1552,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1094,R1185,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1094,R1267,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1094,R1348,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1094,R1358,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1094,R1403,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1094,R1406,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1094,R1595,0.64444,0.5,0,1,1,0,0,1,0.89416,0.63086,Review,Needs corroboration
+R1094,R1619,0.90667,0.7,1,1,1,1,0,1,0.99951,0.99615,Link,Score and evidence pass
+R1094,R1674,0.88212,0.63636,0,1,0,1,0,0,0.12721,0.7966,Review,Needs corroboration
+R1099,R1152,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1099,R1158,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1099,R1171,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1099,R1175,0.825,0.7,0,0,0,0,0,0,2e-05,0.00429,Separate,Below review floor
+R1099,R1178,0.78333,0.5,0,0,0,0,0,0,2e-05,0.00214,Separate,Below review floor
+R1099,R1259,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1099,R1286,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1099,R1317,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1099,R1363,0.825,0.7,0,0,0,0,0,0,2e-05,0.00429,Separate,Below review floor
+R1099,R1391,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1099,R1441,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1099,R1612,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1099,R1617,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1099,R1649,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1099,R1717,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1101,R1142,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1101,R1198,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1101,R1296,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1101,R1310,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1101,R1332,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1101,R1355,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1101,R1376,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1101,R1517,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1101,R1537,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1101,R1561,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1101,R1615,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1101,R1669,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1101,R1681,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1101,R1685,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1102,R1173,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1102,R1301,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1102,R1319,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1102,R1396,0.41919,0.45455,0,0,0,0,0,0,2e-05,0.00231,Separate,Below review floor
+R1102,R1422,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1102,R1506,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1102,R1536,0.73117,0.63636,0,0,0,0,0,0,2e-05,0.00363,Separate,Below review floor
+R1102,R1560,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1102,R1634,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1102,R1689,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1102,R1699,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1102,R1703,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1102,R1704,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1102,R1705,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1103,R1248,0.78333,0.8,0,0,0,0,0,0,2e-05,0.00633,Separate,Below review floor
+R1103,R1262,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1103,R1397,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1103,R1414,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1103,R1473,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1103,R1514,0.7675,0.6,0,1,1,1,0,0,0.89416,0.86054,Review,Needs corroboration
+R1103,R1696,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1104,R1160,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1104,R1193,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1104,R1215,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1104,R1477,0.87333,0.7,0,0,1,1,0,0,0.00088,0.01861,Separate,Below review floor
+R1104,R1522,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1104,R1543,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1104,R1604,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1105,R1170,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1105,R1204,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1105,R1216,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1105,R1239,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1105,R1304,0.4798,0.45455,0,0,0,0,0,0,2e-05,0.00222,Separate,Below review floor
+R1105,R1379,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1105,R1418,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1105,R1428,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1105,R1445,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1105,R1450,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1105,R1462,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1105,R1509,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1105,R1539,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1105,R1549,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1105,R1575,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1105,R1610,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1105,R1621,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1112,R1122,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1112,R1213,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1112,R1226,0.80667,0.7,0,1,1,1,0,0,0.89416,0.89627,Review,Needs corroboration
+R1112,R1237,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1112,R1305,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1112,R1335,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1112,R1383,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1112,R1421,0.87556,0.9,0,0,0,1,0,0,0.00043,0.02292,Separate,Below review floor
+R1112,R1552,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1120,R1126,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1120,R1128,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1120,R1190,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1120,R1201,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1120,R1225,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1120,R1272,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1120,R1381,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1120,R1386,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1120,R1513,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1120,R1644,0.96364,0.90909,1,0,1,1,0,1,0.99944,0.54943,Review,Needs corroboration
+R1122,R1213,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1122,R1226,0.87556,0.9,0,1,1,1,0,0,0.9958,0.94459,Review,Needs corroboration
+R1122,R1237,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1122,R1305,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1122,R1335,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1122,R1383,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1122,R1421,0.80667,0.7,0,0,0,1,0,0,2e-05,0.01175,Separate,Below review floor
+R1122,R1552,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1126,R1128,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1126,R1190,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1126,R1201,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1126,R1225,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1126,R1272,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1126,R1381,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1126,R1386,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1126,R1513,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1126,R1644,0.94364,0.81818,1,0,1,1,0,0,0.17408,0.47054,Review,Needs corroboration
+R1127,R1144,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1127,R1145,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1127,R1169,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1127,R1207,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1127,R1212,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1127,R1232,1.0,1.0,0,0,0,1,0,1,0.11331,0.03012,Separate,Below review floor
+R1127,R1338,1.0,1.0,0,0,1,1,0,1,0.88105,0.04921,Separate,Below review floor
+R1127,R1343,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1127,R1365,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1127,R1487,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1127,R1527,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1127,R1546,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1127,R1620,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1127,R1716,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1128,R1190,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1128,R1201,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1128,R1225,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1128,R1272,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1128,R1381,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1128,R1386,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1128,R1513,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1128,R1644,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1134,R1184,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1134,R1197,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1134,R1206,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1134,R1219,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1134,R1231,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1134,R1241,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1134,R1245,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1134,R1263,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1134,R1293,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1134,R1325,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1134,R1375,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1134,R1416,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1134,R1519,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1134,R1520,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1134,R1556,1.0,1.0,0,0,0,1,0,1,0.11331,0.03012,Separate,Below review floor
+R1134,R1668,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1136,R1195,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1136,R1411,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1136,R1443,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1136,R1494,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1136,R1569,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1136,R1578,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1136,R1651,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1136,R1708,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1142,R1198,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1142,R1296,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1142,R1310,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1142,R1332,0.97273,0.81818,1,0,1,1,0,1,0.9844,0.46577,Review,Needs corroboration
+R1142,R1355,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1142,R1376,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1142,R1517,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1142,R1537,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1142,R1561,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1142,R1615,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1142,R1669,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1142,R1681,0.97273,0.81818,1,0,1,1,0,1,0.9844,0.46577,Review,Needs corroboration
+R1142,R1685,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1144,R1145,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1144,R1169,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1144,R1207,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1144,R1212,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1144,R1232,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1144,R1338,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1144,R1343,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1144,R1365,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1144,R1487,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1144,R1527,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1144,R1546,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1144,R1620,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1144,R1716,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1145,R1169,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1145,R1207,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1145,R1212,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1145,R1232,0.90148,0.9,0,1,0,1,0,0,0.80372,0.90954,Review,Needs corroboration
+R1145,R1338,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1145,R1343,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1145,R1365,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1145,R1487,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1145,R1527,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1145,R1546,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1145,R1620,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1145,R1716,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1150,R1172,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1150,R1200,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1150,R1221,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1150,R1368,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1150,R1412,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1150,R1603,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1150,R1679,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1150,R1694,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1152,R1158,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1152,R1171,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1152,R1175,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1152,R1178,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1152,R1259,0.83199,0.54545,0,0,0,0,0,0,2e-05,0.00244,Separate,Below review floor
+R1152,R1286,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1152,R1317,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1152,R1363,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1152,R1391,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1152,R1441,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1152,R1612,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1152,R1617,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1152,R1649,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1152,R1717,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1158,R1171,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1158,R1175,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1158,R1178,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1158,R1259,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1158,R1286,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1158,R1317,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1158,R1363,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1158,R1391,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1158,R1441,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1158,R1612,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1158,R1617,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1158,R1649,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1158,R1717,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1160,R1193,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1160,R1215,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1160,R1477,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1160,R1522,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1160,R1543,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1160,R1604,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1169,R1207,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1169,R1212,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1169,R1232,0.90148,0.9,0,1,0,1,0,0,0.80372,0.90954,Review,Needs corroboration
+R1169,R1338,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1169,R1343,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1169,R1365,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1169,R1487,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1169,R1527,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1169,R1546,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1169,R1620,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1169,R1716,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1170,R1204,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1170,R1216,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1170,R1239,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1170,R1304,0.75556,0.6,0,0,1,0,0,0,0.00088,0.00521,Separate,Below review floor
+R1170,R1379,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1170,R1418,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1170,R1428,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1170,R1445,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1170,R1450,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1170,R1462,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1170,R1509,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1170,R1539,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1170,R1549,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1170,R1575,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1170,R1610,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1170,R1621,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1171,R1175,0.92741,0.9,0,0,1,1,0,0,0.02414,0.03641,Separate,Below review floor
+R1171,R1178,0.97,0.8,0,1,0,1,0,1,0.9776,0.86994,Review,Needs corroboration
+R1171,R1259,0.87333,0.7,0,0,0,1,0,0,2e-05,0.01125,Separate,Below review floor
+R1171,R1286,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1171,R1317,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1171,R1363,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1171,R1391,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1171,R1441,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1171,R1612,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1171,R1617,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1171,R1649,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1171,R1717,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1172,R1200,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1172,R1221,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1172,R1368,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1172,R1412,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1172,R1603,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1172,R1679,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1172,R1694,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1173,R1301,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1173,R1319,0.92741,0.9,0,1,0,1,0,0,0.80372,0.90812,Review,Needs corroboration
+R1173,R1396,0.71111,0.5,0,1,0,0,0,0,0.12721,0.49528,Review,Needs corroboration
+R1173,R1422,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1173,R1506,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1173,R1536,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1173,R1560,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1173,R1634,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1173,R1689,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1173,R1699,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1173,R1703,0.97,0.8,0,1,0,1,0,1,0.9776,0.86994,Review,Needs corroboration
+R1173,R1704,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1173,R1705,0.92741,0.9,0,1,0,1,0,0,0.80372,0.90812,Review,Needs corroboration
+R1175,R1178,0.87333,0.7,0,0,0,1,0,0,2e-05,0.01125,Separate,Below review floor
+R1175,R1259,0.97,0.8,1,0,0,1,0,1,0.52127,0.32914,Separate,Below review floor
+R1175,R1286,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1175,R1317,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1175,R1363,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1175,R1391,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1175,R1441,0.825,0.7,0,0,0,0,0,0,2e-05,0.00429,Separate,Below review floor
+R1175,R1612,0.86667,0.7,0,0,0,0,0,0,2e-05,0.00418,Separate,Below review floor
+R1175,R1617,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1175,R1649,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1175,R1717,0.92741,0.9,0,0,1,1,0,0,0.02414,0.03641,Separate,Below review floor
+R1178,R1259,0.92741,0.9,0,0,1,1,0,0,0.02414,0.03641,Separate,Below review floor
+R1178,R1286,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1178,R1317,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1178,R1363,0.87333,0.7,0,1,0,1,0,0,0.12721,0.83225,Review,Needs corroboration
+R1178,R1391,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1178,R1441,0.78333,0.5,0,0,0,0,0,0,2e-05,0.00214,Separate,Below review floor
+R1178,R1612,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1178,R1617,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1178,R1649,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1178,R1717,0.97,0.8,1,1,0,1,0,1,0.9999,0.99535,Link,Score and evidence pass
+R1184,R1197,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1184,R1206,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1184,R1219,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1184,R1231,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1184,R1241,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1184,R1245,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1184,R1263,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1184,R1293,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1184,R1325,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1184,R1375,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1184,R1416,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1184,R1519,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1184,R1520,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1184,R1556,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1184,R1668,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1185,R1267,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1185,R1348,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1185,R1358,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1185,R1403,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1185,R1406,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1185,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1185,R1619,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1185,R1674,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1190,R1201,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1190,R1225,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1190,R1272,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1190,R1381,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1190,R1386,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1190,R1513,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1190,R1644,0.96364,0.90909,1,0,1,1,0,1,0.99944,0.54943,Review,Needs corroboration
+R1193,R1215,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1193,R1477,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1193,R1522,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1193,R1543,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1193,R1604,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1195,R1411,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1195,R1443,0.88212,0.63636,1,0,1,1,0,0,0.17408,0.32378,Separate,Below review floor
+R1195,R1494,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1195,R1569,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1195,R1578,0.96,0.9,0,1,1,1,0,1,0.99999,0.9416,Review,Needs corroboration
+R1195,R1651,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1195,R1708,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1197,R1206,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1197,R1219,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1197,R1231,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1197,R1241,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1197,R1245,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1197,R1263,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1197,R1293,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1197,R1325,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1197,R1375,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1197,R1416,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1197,R1519,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1197,R1520,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1197,R1556,0.90148,0.9,0,0,0,1,0,0,0.00043,0.02254,Separate,Below review floor
+R1197,R1668,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1198,R1296,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1198,R1310,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1198,R1332,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1198,R1355,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1198,R1376,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1198,R1517,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1198,R1537,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1198,R1561,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1198,R1615,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1198,R1669,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1198,R1681,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1198,R1685,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1200,R1221,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1200,R1368,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1200,R1412,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1200,R1603,0.97,0.8,0,0,1,1,0,1,0.20865,0.02493,Separate,Below review floor
+R1200,R1679,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1200,R1694,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1201,R1225,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1201,R1272,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1201,R1381,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1201,R1386,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1201,R1513,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1201,R1644,0.94364,0.81818,1,0,1,1,0,0,0.17408,0.47054,Review,Needs corroboration
+R1204,R1216,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1204,R1239,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1204,R1304,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1204,R1379,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1204,R1418,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1204,R1428,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1204,R1445,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1204,R1450,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1204,R1462,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1204,R1509,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1204,R1539,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1204,R1549,0.90667,0.7,0,1,1,1,0,1,0.89416,0.88998,Review,Needs corroboration
+R1204,R1575,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1204,R1610,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1204,R1621,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1206,R1219,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1206,R1231,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1206,R1241,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1206,R1245,0.97,0.8,0,1,0,1,0,1,0.9776,0.86994,Review,Needs corroboration
+R1206,R1263,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1206,R1293,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1206,R1325,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1206,R1375,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1206,R1416,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1206,R1519,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1206,R1520,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1206,R1556,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1206,R1668,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1207,R1212,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1207,R1232,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1207,R1338,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1207,R1343,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1207,R1365,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1207,R1487,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1207,R1527,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1207,R1546,0.61472,0.54545,0,0,0,0,0,0,2e-05,0.00282,Separate,Below review floor
+R1207,R1620,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1207,R1716,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1212,R1232,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1212,R1338,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1212,R1343,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1212,R1365,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1212,R1487,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1212,R1527,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1212,R1546,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1212,R1620,0.62222,0.6,0,0,0,0,0,0,2e-05,0.00342,Separate,Below review floor
+R1212,R1716,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1213,R1226,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1213,R1237,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1213,R1305,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1213,R1335,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1213,R1383,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1213,R1421,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1213,R1552,0.97,0.8,0,0,1,1,0,1,0.20865,0.02493,Separate,Below review floor
+R1215,R1477,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1215,R1522,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1215,R1543,0.94273,0.72727,1,1,0,1,0,0,0.97214,0.99406,Review,Source collision
+R1215,R1604,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1216,R1239,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1216,R1304,0.75556,0.6,1,0,1,0,0,1,0.17408,0.1434,Separate,Below review floor
+R1216,R1379,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1216,R1418,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1216,R1428,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1216,R1445,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1216,R1450,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1216,R1462,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1216,R1509,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1216,R1539,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1216,R1549,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1216,R1575,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1216,R1610,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1216,R1621,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1219,R1231,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1219,R1241,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1219,R1245,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1219,R1263,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1219,R1293,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1219,R1325,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1219,R1375,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1219,R1416,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1219,R1519,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1219,R1520,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1219,R1556,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1219,R1668,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1220,R1251,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1220,R1294,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1220,R1333,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1220,R1359,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1220,R1531,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1220,R1547,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1220,R1558,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1220,R1563,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1220,R1654,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1220,R1698,0.90148,0.9,0,1,0,1,0,0,0.80372,0.90954,Review,Needs corroboration
+R1221,R1368,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1221,R1412,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1221,R1603,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1221,R1679,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1221,R1694,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1225,R1272,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1225,R1381,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1225,R1386,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1225,R1513,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1225,R1644,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1226,R1237,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1226,R1305,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1226,R1335,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1226,R1383,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1226,R1421,0.97,0.8,0,0,0,1,0,1,0.00453,0.01511,Separate,Below review floor
+R1226,R1552,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1231,R1241,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1231,R1245,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1231,R1263,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1231,R1293,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1231,R1325,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1231,R1375,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1231,R1416,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1231,R1519,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1231,R1520,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1231,R1556,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1231,R1668,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1232,R1338,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1232,R1343,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1232,R1365,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1232,R1487,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1232,R1527,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1232,R1546,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1232,R1620,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1232,R1716,0.84,0.7,0,1,0,1,0,0,0.12721,0.83529,Review,Needs corroboration
+R1234,R1243,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1234,R1303,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1234,R1405,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1234,R1444,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1234,R1497,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1234,R1532,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1234,R1554,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1234,R1646,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1234,R1709,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1237,R1305,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1237,R1335,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1237,R1383,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1237,R1421,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1237,R1552,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1239,R1304,0.50505,0.45455,0,0,0,0,0,0,2e-05,0.00218,Separate,Below review floor
+R1239,R1379,0.96364,0.90909,1,1,1,1,0,1,1.0,0.99812,Link,Score and evidence pass
+R1239,R1418,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1239,R1428,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1239,R1445,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1239,R1450,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1239,R1462,0.96364,0.90909,1,1,1,1,0,1,1.0,0.99812,Link,Score and evidence pass
+R1239,R1509,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1239,R1539,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1239,R1549,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1239,R1575,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1239,R1610,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1239,R1621,0.94364,0.81818,0,0,1,1,0,0,0.00088,0.02704,Separate,Below review floor
+R1241,R1245,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1241,R1263,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1241,R1293,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1241,R1325,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1241,R1375,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1241,R1416,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1241,R1519,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1241,R1520,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1241,R1556,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1241,R1668,0.97273,0.81818,1,0,1,1,0,1,0.9844,0.46577,Review,Needs corroboration
+R1243,R1303,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1243,R1405,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1243,R1444,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1243,R1497,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1243,R1532,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1243,R1554,0.98182,0.90909,0,0,0,1,0,0,0.11331,0.02211,Separate,Below review floor
+R1243,R1646,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1243,R1709,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1245,R1263,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1245,R1293,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1245,R1325,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1245,R1375,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1245,R1416,0.94273,0.72727,0,1,0,1,0,0,0.12721,0.83954,Review,Needs corroboration
+R1245,R1519,0.97,0.8,1,1,0,1,0,1,0.9999,0.99535,Link,Score and evidence pass
+R1245,R1520,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1245,R1556,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1245,R1668,0.94273,0.72727,0,0,0,1,0,0,2e-05,0.01186,Separate,Below review floor
+R1248,R1262,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1248,R1397,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1248,R1414,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1248,R1473,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1248,R1514,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1248,R1696,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1251,R1294,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1251,R1333,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1251,R1359,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1251,R1531,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1251,R1547,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1251,R1558,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1251,R1563,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1251,R1654,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1251,R1698,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1259,R1286,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1259,R1317,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1259,R1363,0.97,0.8,1,0,0,1,0,1,0.52127,0.32914,Separate,Below review floor
+R1259,R1391,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1259,R1441,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1259,R1612,0.86667,0.7,0,0,0,0,0,0,2e-05,0.00418,Separate,Below review floor
+R1259,R1617,0.83199,0.54545,0,0,0,0,0,0,2e-05,0.00244,Separate,Below review floor
+R1259,R1649,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1259,R1717,0.87333,0.7,0,0,0,1,0,0,2e-05,0.01125,Separate,Below review floor
+R1262,R1397,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1262,R1414,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1262,R1473,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1262,R1514,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1262,R1696,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1263,R1293,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1263,R1325,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1263,R1375,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1263,R1416,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1263,R1519,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1263,R1520,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1263,R1556,0.90148,0.9,0,0,0,1,0,0,0.00043,0.02254,Separate,Below review floor
+R1263,R1668,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1267,R1348,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1267,R1358,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1267,R1403,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1267,R1406,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1267,R1595,0.50505,0.54545,0,1,1,0,0,0,0.89416,0.68835,Review,Needs corroboration
+R1267,R1619,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1267,R1674,0.97273,0.81818,1,1,0,1,0,1,0.9999,0.99563,Link,Score and evidence pass
+R1272,R1381,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1272,R1386,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1272,R1513,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1272,R1644,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1286,R1317,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1286,R1363,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1286,R1391,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1286,R1441,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1286,R1612,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1286,R1617,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1286,R1649,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1286,R1717,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1293,R1325,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1293,R1375,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1293,R1416,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1293,R1519,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1293,R1520,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1293,R1556,0.90148,0.9,0,0,0,1,0,0,0.00043,0.02254,Separate,Below review floor
+R1293,R1668,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1294,R1333,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1294,R1359,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1294,R1531,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1294,R1547,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1294,R1558,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1294,R1563,0.98182,0.90909,1,1,0,1,0,0,1.0,0.99684,Review,Source collision
+R1294,R1654,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1294,R1698,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1296,R1310,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1296,R1332,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1296,R1355,0.805,0.6,0,0,0,1,0,0,2e-05,0.00822,Separate,Below review floor
+R1296,R1376,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1296,R1517,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1296,R1537,0.92741,0.9,0,0,1,1,0,0,0.02414,0.03641,Separate,Below review floor
+R1296,R1561,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1296,R1615,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1296,R1669,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1296,R1681,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1296,R1685,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1301,R1319,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1301,R1396,0.4798,0.45455,0,0,0,0,0,0,2e-05,0.00222,Separate,Below review floor
+R1301,R1422,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1301,R1506,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1301,R1536,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1301,R1560,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1301,R1634,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1301,R1689,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1301,R1699,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1301,R1703,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1301,R1704,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1301,R1705,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1303,R1405,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1303,R1444,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1303,R1497,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1303,R1532,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1303,R1554,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1303,R1646,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1303,R1709,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1304,R1379,0.50505,0.45455,0,0,0,0,0,0,2e-05,0.00218,Separate,Below review floor
+R1304,R1418,0.75556,0.6,0,0,1,0,0,0,0.00088,0.00521,Separate,Below review floor
+R1304,R1428,0.75556,0.6,0,0,1,0,0,0,0.00088,0.00521,Separate,Below review floor
+R1304,R1445,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1304,R1450,0.4798,0.45455,0,0,0,0,0,0,2e-05,0.00222,Separate,Below review floor
+R1304,R1462,0.50505,0.45455,0,0,0,0,0,0,2e-05,0.00218,Separate,Below review floor
+R1304,R1509,0.71111,0.5,0,0,0,0,0,0,2e-05,0.00225,Separate,Below review floor
+R1304,R1539,0.75556,0.6,1,0,1,0,0,1,0.17408,0.1434,Separate,Below review floor
+R1304,R1549,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1304,R1575,0.77778,0.5,0,0,0,0,0,0,2e-05,0.00215,Separate,Below review floor
+R1304,R1610,0.4798,0.45455,0,0,0,0,0,0,2e-05,0.00222,Separate,Below review floor
+R1304,R1621,0.77778,0.5,0,0,0,0,0,0,2e-05,0.00215,Separate,Below review floor
+R1305,R1335,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1305,R1383,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1305,R1421,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1305,R1552,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1310,R1332,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1310,R1355,0.805,0.6,0,1,0,1,0,0,0.12721,0.78316,Review,Needs corroboration
+R1310,R1376,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1310,R1517,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1310,R1537,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1310,R1561,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1310,R1615,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1310,R1669,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1310,R1681,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1310,R1685,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1312,R1314,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1312,R1364,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1312,R1434,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1312,R1466,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1312,R1550,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1312,R1587,0.84833,0.8,0,0,1,1,0,0,0.00088,0.02696,Separate,Below review floor
+R1312,R1624,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1312,R1641,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1312,R1642,0.96,0.9,0,1,1,1,0,1,0.99999,0.9416,Review,Needs corroboration
+R1314,R1364,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1314,R1434,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1314,R1466,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1314,R1550,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1314,R1587,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1314,R1624,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1314,R1641,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1314,R1642,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1317,R1363,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1317,R1391,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1317,R1441,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1317,R1612,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1317,R1617,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1317,R1649,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1317,R1717,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1319,R1396,0.64444,0.5,1,1,1,0,0,1,0.99951,0.98203,Link,Score and evidence pass
+R1319,R1422,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1319,R1506,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1319,R1536,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1319,R1560,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1319,R1634,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1319,R1689,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1319,R1699,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1319,R1703,0.87333,0.7,0,1,1,1,0,0,0.89416,0.89211,Review,Needs corroboration
+R1319,R1704,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1319,R1705,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1325,R1375,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1325,R1416,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1325,R1519,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1325,R1520,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1325,R1556,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1325,R1668,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1332,R1355,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1332,R1376,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1332,R1517,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1332,R1537,0.67576,0.45455,0,0,0,0,0,0,2e-05,0.00195,Separate,Below review floor
+R1332,R1561,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1332,R1615,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1332,R1669,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1332,R1681,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1332,R1685,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1333,R1359,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1333,R1531,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1333,R1547,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1333,R1558,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1333,R1563,0.98182,0.90909,1,1,0,1,0,0,1.0,0.99684,Review,Source collision
+R1333,R1654,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1333,R1698,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1335,R1383,0.97273,0.81818,1,1,1,1,0,1,1.0,0.99738,Link,Score and evidence pass
+R1335,R1421,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1335,R1552,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1338,R1343,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1338,R1365,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1338,R1487,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1338,R1527,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1338,R1546,0.60404,0.45455,0,0,0,0,0,0,2e-05,0.00204,Separate,Below review floor
+R1338,R1620,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1338,R1716,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1343,R1365,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1343,R1487,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1343,R1527,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1343,R1546,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1343,R1620,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1343,R1716,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1346,R1354,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1346,R1390,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1346,R1394,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1346,R1568,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1346,R1579,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1346,R1702,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1346,R1710,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1348,R1358,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1348,R1403,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1348,R1406,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1348,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1348,R1619,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1348,R1674,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1354,R1390,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1354,R1394,0.86667,0.8,0,0,0,0,0,0,2e-05,0.00599,Separate,Below review floor
+R1354,R1568,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1354,R1579,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1354,R1702,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1354,R1710,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1355,R1376,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1355,R1517,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1355,R1537,0.90667,0.7,1,1,0,1,0,1,0.97214,0.9936,Link,Score and evidence pass
+R1355,R1561,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1355,R1615,0.805,0.6,0,1,0,1,0,0,0.12721,0.78316,Review,Needs corroboration
+R1355,R1669,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1355,R1681,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1355,R1685,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1358,R1403,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1358,R1406,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1358,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1358,R1619,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1358,R1674,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1359,R1531,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1359,R1547,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1359,R1558,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1359,R1563,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1359,R1654,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1359,R1698,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1363,R1391,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1363,R1441,0.825,0.7,0,0,0,0,0,0,2e-05,0.00429,Separate,Below review floor
+R1363,R1612,0.86667,0.7,0,0,0,0,0,0,2e-05,0.00418,Separate,Below review floor
+R1363,R1617,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1363,R1649,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1363,R1717,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1364,R1434,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1364,R1466,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1364,R1550,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1364,R1587,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1364,R1624,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1364,R1641,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1364,R1642,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1365,R1487,1.0,1.0,1,1,0,1,1,1,1.0,0.9977,Link,Score and evidence pass
+R1365,R1527,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1365,R1546,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1365,R1620,0.62222,0.6,0,0,0,0,0,0,2e-05,0.00342,Separate,Below review floor
+R1365,R1716,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1368,R1412,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1368,R1603,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1368,R1679,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1368,R1694,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1375,R1416,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1375,R1519,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1375,R1520,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1375,R1556,0.65714,0.6,0,0,0,0,0,0,2e-05,0.00334,Separate,Below review floor
+R1375,R1668,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1376,R1517,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1376,R1537,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1376,R1561,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1376,R1615,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1376,R1669,0.84,0.7,0,0,1,1,0,0,0.00088,0.01902,Separate,Below review floor
+R1376,R1681,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1376,R1685,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1379,R1418,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1379,R1428,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1379,R1445,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1379,R1450,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1379,R1462,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1379,R1509,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1379,R1539,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1379,R1549,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1379,R1575,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1379,R1610,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1379,R1621,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1381,R1386,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1381,R1513,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1381,R1644,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1383,R1421,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1383,R1552,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1386,R1513,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1386,R1644,0.88212,0.63636,1,0,1,1,0,0,0.17408,0.32378,Separate,Below review floor
+R1390,R1394,0.80667,0.7,0,1,1,1,0,0,0.89416,0.89627,Review,Needs corroboration
+R1390,R1568,0.97,0.8,0,1,1,1,0,1,0.9996,0.91768,Review,Needs corroboration
+R1390,R1579,0.97,0.8,0,1,1,1,0,1,0.9996,0.91768,Review,Needs corroboration
+R1390,R1702,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1390,R1710,0.87556,0.9,0,1,1,1,0,0,0.9958,0.94459,Review,Needs corroboration
+R1391,R1441,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1391,R1612,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1391,R1617,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1391,R1649,0.8,0.5,0,0,0,0,0,0,2e-05,0.00212,Separate,Below review floor
+R1391,R1717,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1394,R1568,0.87556,0.9,0,1,1,1,0,0,0.9958,0.94459,Review,Needs corroboration
+R1394,R1579,0.87556,0.9,0,1,1,1,0,0,0.9958,0.94459,Review,Needs corroboration
+R1394,R1702,0.84242,0.72727,0,0,0,0,0,0,2e-05,0.00468,Separate,Below review floor
+R1394,R1710,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1396,R1422,0.41919,0.45455,0,0,0,0,0,0,2e-05,0.00231,Separate,Below review floor
+R1396,R1506,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1396,R1536,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1396,R1560,0.4798,0.45455,0,0,0,0,0,0,2e-05,0.00222,Separate,Below review floor
+R1396,R1634,0.41919,0.45455,0,0,0,0,0,0,2e-05,0.00231,Separate,Below review floor
+R1396,R1689,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1396,R1699,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1396,R1703,0.71111,0.5,0,1,1,0,0,0,0.89416,0.62058,Review,Needs corroboration
+R1396,R1704,0.71111,0.5,0,1,1,0,0,0,0.89416,0.62058,Review,Needs corroboration
+R1396,R1705,0.64444,0.5,1,1,1,0,0,1,0.99951,0.98203,Link,Score and evidence pass
+R1397,R1414,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1397,R1473,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1397,R1514,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1397,R1696,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1403,R1406,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1403,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1403,R1619,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1403,R1674,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1405,R1444,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1405,R1497,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1405,R1532,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1405,R1554,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1405,R1646,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1405,R1709,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1406,R1595,0.64444,0.5,0,0,0,0,0,0,2e-05,0.00235,Separate,Below review floor
+R1406,R1619,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1406,R1674,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1411,R1443,0.91545,0.72727,1,0,1,1,0,1,0.17408,0.39439,Review,Needs corroboration
+R1411,R1494,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1411,R1569,0.94364,0.81818,1,1,1,1,0,0,0.99951,0.99743,Review,Source collision
+R1411,R1578,0.94364,0.81818,0,1,1,1,0,0,0.89416,0.92376,Review,Needs corroboration
+R1411,R1651,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1411,R1708,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1412,R1603,0.97,0.8,0,0,1,1,0,1,0.20865,0.02493,Separate,Below review floor
+R1412,R1679,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1412,R1694,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1414,R1473,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1414,R1514,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1414,R1696,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1416,R1519,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1416,R1520,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1416,R1556,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1416,R1668,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1418,R1428,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1418,R1445,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1418,R1450,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1418,R1462,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1418,R1509,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1418,R1539,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1418,R1549,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1418,R1575,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1418,R1610,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1418,R1621,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1421,R1552,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1422,R1506,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1422,R1536,0.73117,0.63636,0,0,0,0,0,0,2e-05,0.00363,Separate,Below review floor
+R1422,R1560,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1422,R1634,0.97273,0.81818,0,1,1,1,0,1,0.9996,0.9224,Review,Needs corroboration
+R1422,R1689,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1422,R1699,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1422,R1703,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1422,R1704,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1422,R1705,0.83199,0.63636,0,0,0,0,0,0,2e-05,0.0034,Separate,Below review floor
+R1428,R1445,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1428,R1450,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1428,R1462,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1428,R1509,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1428,R1539,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1428,R1549,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1428,R1575,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1428,R1610,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1428,R1621,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1434,R1466,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1434,R1550,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1434,R1587,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1434,R1624,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1434,R1641,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1434,R1642,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1441,R1612,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1441,R1617,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1441,R1649,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1441,R1717,0.78333,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1443,R1494,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1443,R1569,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1443,R1578,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1443,R1651,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1443,R1708,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1444,R1497,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1444,R1532,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1444,R1554,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1444,R1646,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1444,R1709,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1445,R1450,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1445,R1462,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1445,R1509,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1445,R1539,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1445,R1549,0.90667,0.7,1,1,1,1,0,1,0.99951,0.99615,Link,Score and evidence pass
+R1445,R1575,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1445,R1610,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1445,R1621,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1450,R1462,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1450,R1509,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1450,R1539,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1450,R1549,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1450,R1575,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1450,R1610,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1450,R1621,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1462,R1509,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1462,R1539,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1462,R1549,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1462,R1575,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1462,R1610,0.77652,0.54545,0,0,0,0,0,0,2e-05,0.00254,Separate,Below review floor
+R1462,R1621,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1466,R1550,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1466,R1587,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1466,R1624,0.98182,0.90909,1,0,1,1,0,0,0.99944,0.54647,Review,Needs corroboration
+R1466,R1641,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1466,R1642,0.6596,0.54545,0,0,0,0,0,0,2e-05,0.00274,Separate,Below review floor
+R1473,R1514,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1473,R1696,0.98182,0.90909,0,1,1,1,0,0,0.99999,0.94262,Review,Needs corroboration
+R1477,R1522,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1477,R1543,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1477,R1604,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1487,R1527,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1487,R1546,0.60404,0.54545,0,0,0,0,0,0,2e-05,0.00284,Separate,Below review floor
+R1487,R1620,0.62222,0.6,0,0,0,0,0,0,2e-05,0.00342,Separate,Below review floor
+R1487,R1716,0.825,0.5,0,0,0,0,0,0,2e-05,0.00208,Separate,Below review floor
+R1494,R1569,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1494,R1578,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1494,R1651,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1494,R1708,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1497,R1532,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1497,R1554,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1497,R1646,0.84833,0.8,0,1,1,1,0,0,0.89416,0.92354,Review,Needs corroboration
+R1497,R1709,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1506,R1536,0.74167,0.6,0,0,0,0,0,0,2e-05,0.00316,Separate,Below review floor
+R1506,R1560,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1506,R1634,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1506,R1689,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1506,R1699,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1506,R1703,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1506,R1704,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1506,R1705,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1509,R1539,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1509,R1549,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1509,R1575,0.97,0.8,1,1,1,1,0,1,1.0,0.9972,Link,Score and evidence pass
+R1509,R1610,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1509,R1621,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1513,R1644,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1514,R1696,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1517,R1537,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1517,R1561,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1517,R1615,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1517,R1669,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1517,R1681,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1517,R1685,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1519,R1520,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1519,R1556,0.70476,0.7,0,0,0,0,0,0,2e-05,0.00464,Separate,Below review floor
+R1519,R1668,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1520,R1556,1.0,1.0,0,0,0,1,0,1,0.11331,0.03012,Separate,Below review floor
+R1520,R1668,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1522,R1543,0.97,0.8,1,1,0,1,0,1,0.9999,0.99535,Link,Score and evidence pass
+R1522,R1604,0.98182,0.90909,1,1,0,1,0,0,1.0,0.99684,Review,Source collision
+R1527,R1546,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1527,R1620,0.94273,0.72727,1,0,1,1,0,0,0.17408,0.39011,Review,Needs corroboration
+R1527,R1716,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1531,R1547,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1531,R1558,0.84833,0.8,0,1,0,1,0,0,0.12721,0.87874,Review,Needs corroboration
+R1531,R1563,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1531,R1654,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1531,R1698,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1532,R1554,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1532,R1646,0.96,0.9,1,1,1,1,0,1,1.0,0.99806,Link,Score and evidence pass
+R1532,R1709,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1536,R1560,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1536,R1634,0.73117,0.63636,0,0,0,0,0,0,2e-05,0.00363,Separate,Below review floor
+R1536,R1689,0.74167,0.6,0,0,0,0,0,0,2e-05,0.00316,Separate,Below review floor
+R1536,R1699,0.74167,0.6,0,0,0,0,0,0,2e-05,0.00316,Separate,Below review floor
+R1536,R1703,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1536,R1704,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1536,R1705,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1537,R1561,0.7,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1537,R1615,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration
+R1537,R1669,0.73333,0.6,0,0,0,0,0,0,2e-05,0.00318,Separate,Below review floor
+R1537,R1681,0.67576,0.45455,0,0,0,0,0,0,2e-05,0.00195,Separate,Below review floor
+R1537,R1685,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1539,R1549,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1539,R1575,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1539,R1610,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1539,R1621,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1543,R1604,0.94273,0.72727,1,1,1,1,0,0,0.99951,0.99643,Review,Source collision
+R1546,R1620,0.94273,0.72727,0,0,1,1,0,0,0.00088,0.01961,Separate,Below review floor
+R1546,R1716,0.51818,0.45455,0,0,0,0,0,0,2e-05,0.00216,Separate,Below review floor
+R1547,R1558,0.84833,0.8,0,1,0,1,0,0,0.12721,0.87874,Review,Needs corroboration
+R1547,R1563,0.6596,0.45455,0,0,0,0,0,0,2e-05,0.00197,Separate,Below review floor
+R1547,R1654,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1547,R1698,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1549,R1575,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1549,R1610,0.88212,0.63636,0,1,1,1,0,0,0.89416,0.86716,Review,Needs corroboration
+R1549,R1621,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1550,R1587,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1550,R1624,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1550,R1641,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1550,R1642,0.90148,0.9,0,1,1,1,0,0,0.9958,0.94369,Review,Needs corroboration
+R1554,R1646,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1554,R1709,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1556,R1668,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1558,R1563,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1558,R1654,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1558,R1698,0.96,0.9,1,1,0,1,0,1,1.0,0.99678,Link,Score and evidence pass
+R1560,R1634,0.76768,0.63636,0,0,0,0,0,0,2e-05,0.00354,Separate,Below review floor
+R1560,R1689,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1560,R1699,0.71742,0.54545,0,0,0,0,0,0,2e-05,0.00264,Separate,Below review floor
+R1560,R1703,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1560,R1704,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1560,R1705,0.68355,0.45455,0,0,0,0,0,0,2e-05,0.00194,Separate,Below review floor
+R1561,R1615,0.8,0.6,0,0,0,0,0,0,2e-05,0.00304,Separate,Below review floor
+R1561,R1669,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1561,R1681,0.98182,0.90909,1,1,1,1,0,0,1.0,0.9981,Review,Source collision
+R1561,R1685,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1563,R1654,0.98182,0.90909,1,1,0,1,0,0,1.0,0.99684,Review,Source collision
+R1563,R1698,0.58485,0.45455,0,0,0,0,0,0,2e-05,0.00207,Separate,Below review floor
+R1568,R1579,1.0,1.0,1,1,1,1,1,1,1.0,0.99862,Link,Score and evidence pass
+R1568,R1702,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1568,R1710,0.80667,0.7,0,1,1,1,0,0,0.89416,0.89627,Review,Needs corroboration
+R1569,R1578,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1569,R1651,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1569,R1708,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1575,R1610,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1575,R1621,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1578,R1651,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1578,R1708,0.73333,0.5,0,0,0,0,0,0,2e-05,0.00221,Separate,Below review floor
+R1579,R1702,0.77879,0.63636,0,0,0,0,0,0,2e-05,0.00352,Separate,Below review floor
+R1579,R1710,0.80667,0.7,0,1,1,1,0,0,0.89416,0.89627,Review,Needs corroboration
+R1585,R1640,0.77831,0.5,0,0,0,0,0,0,2e-05,0.00215,Separate,Below review floor
+R1585,R1647,0.88426,0.66667,0,0,0,0,0,0,2e-05,0.00366,Separate,Below review floor
+R1585,R1712,0.80423,0.55556,0,0,0,0,0,0,2e-05,0.00258,Separate,Below review floor
+R1587,R1624,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1587,R1641,0.70476,0.5,0,0,0,0,0,0,2e-05,0.00226,Separate,Below review floor
+R1587,R1642,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1595,R1619,0.75556,0.6,0,1,1,0,0,1,0.89416,0.69533,Review,Needs corroboration
+R1595,R1674,0.50505,0.54545,0,1,0,0,0,0,0.12721,0.56993,Review,Needs corroboration
+R1603,R1679,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1603,R1694,0.65714,0.5,0,0,0,0,0,0,2e-05,0.00233,Separate,Below review floor
+R1610,R1621,0.73117,0.54545,0,0,0,0,0,0,2e-05,0.00261,Separate,Below review floor
+R1612,R1617,0.80076,0.45455,0,0,0,0,0,0,2e-05,0.0018,Separate,Below review floor
+R1612,R1649,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1612,R1717,0.825,0.6,0,0,0,0,0,0,2e-05,0.00299,Separate,Below review floor
+R1615,R1669,0.62222,0.5,0,0,0,0,0,0,2e-05,0.00238,Separate,Below review floor
+R1615,R1681,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1615,R1685,0.75238,0.5,0,0,0,0,0,0,2e-05,0.00219,Separate,Below review floor
+R1617,R1649,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1617,R1717,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1619,R1674,0.98182,0.90909,0,1,0,1,0,0,0.99919,0.90788,Review,Needs corroboration
+R1620,R1716,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1624,R1641,1.0,1.0,1,0,1,1,1,1,0.99944,0.62338,Review,Needs corroboration
+R1624,R1642,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1634,R1689,0.98182,0.90909,0,0,1,1,0,0,0.88105,0.03631,Separate,Below review floor
+R1634,R1699,0.94273,0.72727,0,1,1,1,0,0,0.89416,0.89712,Review,Needs corroboration
+R1634,R1703,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1634,R1704,0.75909,0.54545,0,0,0,0,0,0,2e-05,0.00256,Separate,Below review floor
+R1634,R1705,0.86902,0.54545,0,0,0,0,0,0,2e-05,0.00239,Separate,Below review floor
+R1640,R1647,0.75556,0.6,0,0,0,0,0,0,2e-05,0.00313,Separate,Below review floor
+R1640,R1712,0.85463,0.6,0,0,0,0,0,0,2e-05,0.00293,Separate,Below review floor
+R1641,R1642,0.67778,0.5,0,0,0,0,0,0,2e-05,0.0023,Separate,Below review floor
+R1646,R1709,0.77879,0.54545,0,0,0,0,0,0,2e-05,0.00253,Separate,Below review floor
+R1647,R1712,0.77778,0.55556,0,0,0,0,0,0,2e-05,0.00263,Separate,Below review floor
+R1649,R1717,0.7,0.6,0,0,0,0,0,0,2e-05,0.00325,Separate,Below review floor
+R1651,R1708,0.84,0.7,0,1,1,1,0,0,0.89416,0.89421,Review,Needs corroboration
+R1654,R1698,0.6,0.5,0,0,0,0,0,0,2e-05,0.00242,Separate,Below review floor
+R1669,R1681,0.73117,0.45455,0,0,0,0,0,0,2e-05,0.00188,Separate,Below review floor
+R1669,R1685,0.90148,0.9,0,0,1,1,0,0,0.02414,0.03702,Separate,Below review floor
+R1679,R1694,1.0,1.0,0,1,1,1,0,1,0.99999,0.95757,Review,Needs corroboration
+R1681,R1685,0.71515,0.45455,0,0,0,0,0,0,2e-05,0.0019,Separate,Below review floor
+R1689,R1699,0.97,0.8,1,0,1,1,0,1,0.9844,0.44987,Review,Needs corroboration
+R1689,R1703,0.78519,0.5,0,0,0,0,0,0,2e-05,0.00214,Separate,Below review floor
+R1689,R1704,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1689,R1705,0.8963,0.6,0,0,0,0,0,0,2e-05,0.00285,Separate,Below review floor
+R1699,R1703,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1699,R1704,0.78519,0.6,0,0,0,0,0,0,2e-05,0.00307,Separate,Below review floor
+R1699,R1705,0.85926,0.7,0,0,0,0,0,0,2e-05,0.0042,Separate,Below review floor
+R1702,R1710,0.80076,0.54545,0,0,0,0,0,0,2e-05,0.0025,Separate,Below review floor
+R1703,R1704,0.97,0.8,0,1,1,1,0,1,0.9996,0.91768,Review,Needs corroboration
+R1703,R1705,0.87333,0.7,0,1,1,1,0,0,0.89416,0.89211,Review,Needs corroboration
+R1704,R1705,0.92741,0.9,0,1,1,1,0,0,0.9958,0.94277,Review,Needs corroboration

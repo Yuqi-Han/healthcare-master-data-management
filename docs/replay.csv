@@ -1,0 +1,4 @@
+step,actor,left_id,right_id,components,connected,members
+Open,Steward,R1173,R1396,136,0,R1173 / R1704
+Merge,Reviewer,R1173,R1396,135,1,R1173 / R1319 / R1396 / R1704 / R1705
+Unmerge,Supervisor,R1173,R1396,136,0,R1173 / R1704
