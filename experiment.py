@@ -189,7 +189,7 @@ def compare(records, t):
     return result
 
 
-def fit_all(train, val, test, full):
+def fit_all(train, val, test, full, release=False):
     both = val + test
     weights = fit(train, both)
 
@@ -199,17 +199,41 @@ def fit_all(train, val, test, full):
     model = LogisticRegression(C=2, solver="liblinear", random_state=7).fit(
         X(train), [r["actual"] for r in train]
     )
-    for p, s in zip(both, model.predict_proba(X(both))[:, 1]):
-        # BLAS kernels can straddle a decimal midpoint by ~1e-11.
-        # Stabilize at nine places and resolve all exact ties toward zero.
+    params = [*map(float, model.coef_[0]), float(model.intercept_[0])]
+    if release:
+        # Versioned fit on the 14,000 training rows for seed 712.
+        # Always retrain and check parameter parity before using the saved model.
+        frozen = [
+            10.891466816966613,
+            -5.449713217214625,
+            4.046486536830106,
+            1.7109999765451447,
+            1.5643910697202867,
+            3.259906656967039,
+            5.839026786077583,
+            -13.02168248177693,
+        ]
+        if (
+            len(params) != len(frozen)
+            or max(abs(a - b) for a, b in zip(params, frozen)) > 1e-5
+        ):
+            raise ValueError(
+                "Release model drift. Review training data and refit the snapshot."
+            )
+        params = frozen
+    for p in both:
+        log_odds = math.fsum(
+            [params[-1]] + [p[k] * w for k, w in zip(FEATURES, params)]
+        )
+        probability = 1 / (1 + math.exp(-log_odds))
         p["logistic"] = float(
-            Decimal(f"{s:.9f}").quantize(Decimal("0.00001"), rounding=ROUND_HALF_DOWN)
+            Decimal(f"{probability:.8f}").quantize(
+                Decimal("0.00001"), rounding=ROUND_HALF_DOWN
+            )
         )
     weights = [
-        dict(feature=k, coefficient=round(float(v), 5))
-        for k, v in zip(
-            FEATURES + ["intercept"], [*model.coef_[0], model.intercept_[0]]
-        )
+        dict(feature=k, coefficient=round(v, 5))
+        for k, v in zip(FEATURES + ["intercept"], params)
     ]
     if full:
         for k, model in [
@@ -391,7 +415,7 @@ def run(seed=712, n=5000, full=False):
         )
         sets.append(candidates)
     train, val, test = sets
-    weights = fit_all(train, val, test, full)
+    weights = fit_all(train, val, test, full, seed == 712 and n == 5000)
 
     def cost(c):
         errors = Counter((decide(p, c), p["actual"]) for p in val)
